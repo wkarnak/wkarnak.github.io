@@ -241,28 +241,44 @@ section{grid-template-columns:minmax(0,1fr);gap:14px;margin-top:44px}
 .half>section:first-child{margin-top:72px}
 }
 /* 인쇄 및 PDF 저장용 스타일 */
+@page{size:A4;margin:14mm}
 @media print{
   :root{color-scheme:light;--bg:#fff;--ink:#161616;--soft:#555;--line:#ccc}
-  nav,.play::after,.copy-btn,.slider-ui,.games-note,iframe{display:none!important}
-  .slides{display:grid;grid-template-columns:1fr 1fr;gap:24px;overflow:visible}
-  .slide{flex:auto}
-  body{font-size:10.5pt;line-height:1.55}
+  nav,.play::after,.copy-btn,.slider-ui,.games-note,iframe,.portfolio:not(:has(.slide)){display:none!important}
+  body{font-size:9.5pt;line-height:1.5}
   main{width:100%;max-width:none;padding:0}
-  .bar{margin-bottom:14px}
-  .site-url{font-size:10pt}
-  .top{display:grid;grid-template-columns:1fr 1fr;gap:0 36px;align-items:end}
+  .bar{margin-bottom:10px}
+  .site-url{font-size:9pt}
+  .top{display:grid;grid-template-columns:1.35fr 1fr;gap:0 28px;align-items:end;break-inside:avoid}
   .top .tools{margin-top:0}
-  .me img{width:110px;height:110px}
-  .pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 36px;align-items:start}
-  .half{display:block}
-  section{grid-template-columns:minmax(0,1fr);gap:10px;margin-top:28px;padding-top:14px}
-  .projects{gap:16px;margin-top:32px}
-  .half>article:first-child{margin-top:0;padding-top:0;border-top:0}
-  .half>section:first-child{margin-top:28px}
-  article,.games{break-inside:avoid}
-  h2,h3{break-after:avoid}
+  .me{gap:16px}
+  .me img{width:84px;height:84px}
+  h1{font-size:22pt}
+  h2{font-size:11pt;margin-bottom:10px;break-after:avoid}
+  h3{font-size:12.5pt;margin-bottom:4px;break-after:avoid}
+  /* 다중 페이지 그리드 잘림 방지를 위해 인쇄 시 블록 흐름으로 전환 */
+  section{display:block;margin-top:20px;padding-top:12px}
+  .projects{margin-top:20px}
+  .pair,.half{display:block}
+  article{margin-top:16px;padding-top:14px;break-inside:avoid}
+  .projects .half:first-child>article:first-child{margin-top:0;padding-top:0;border-top:0}
+  .projects .half:last-child>article:first-child{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+  .projects article:has(>img),.projects article:has(>.play){display:grid;grid-template-columns:220px minmax(0,1fr);gap:0 20px;align-items:start}
+  .projects article:has(>img)>img,.projects article:has(>.play)>.play{grid-column:1;grid-row:1 / span 10;margin:0}
+  .projects article:has(>img)>:not(img),.projects article:has(>.play)>:not(.play){grid-column:2}
+  .poster{grid-template-columns:120px minmax(0,1fr)!important;gap:0 20px!important}
+  .poster img{width:120px;aspect-ratio:auto}
+  article ul{margin-top:8px}
+  .list li{break-inside:avoid}
+  .list li+li{margin-top:4px}
+  .half>section{break-inside:avoid;margin-top:18px}
+  .slides{display:grid;grid-template-columns:1fr 1fr;gap:18px;overflow:visible}
+  .slide{flex:auto;break-inside:avoid}
+  .games{break-inside:avoid}
+  .games .pair{display:grid;grid-template-columns:1fr 1fr;gap:0 28px;align-items:start}
   a,.copy{text-decoration:none}
-  .sv::before,.ml::before,.ig::before,.yt::before,.gh::before,.x::before,.in::before,.st::before,.dc::before,.sw::before,.s2::before,.bn::before,.rg::before{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  /* 인쇄 시 CSS mask가 검은 네모로 깨지는 현상 방지: SVG를 직접 background로 출력 */
+  .sv::before,.ml::before,.ig::before,.yt::before,.gh::before,.x::before,.in::before,.st::before,.dc::before,.sw::before,.s2::before,.bn::before,.rg::before{-webkit-mask:none;mask:none;background:var(--logo) center/contain no-repeat;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
 </style>
 </head>
