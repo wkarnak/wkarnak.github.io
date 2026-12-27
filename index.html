@@ -254,8 +254,9 @@ section{grid-template-columns:minmax(0,1fr);gap:14px;margin-top:44px}
   main{width:100%;max-width:none;padding:0}
   .bar{margin-bottom:10px}
   .site-url{font-size:9pt}
-  .top{display:grid;grid-template-columns:1.35fr 1fr;gap:0 28px;align-items:end;break-inside:avoid}
+  .top{display:grid;grid-template-columns:1.55fr 1fr;gap:0 24px;align-items:end;break-inside:avoid}
   .top .tools{margin-top:0}
+  .contact{gap:4px 14px;font-size:9pt}
   .me{gap:16px}
   .me img{width:84px;height:84px}
   h1{font-size:22pt}
@@ -376,7 +377,7 @@ section{grid-template-columns:minmax(0,1fr);gap:14px;margin-top:44px}
         </ul>
       </article>
       <article class="last poster">
-        <img src="images/daejeon-festival.jpg" width="900" height="1294" alt="제33회 대전현대음악제 포스터" data-alt-en="33rd Contemporary Music Festival in Daejeon poster" loading="lazy" decoding="async">
+        <img src="images/daejeon-festival.jpg" width="900" height="1294" alt="제33회 대전현대음악제 포스터" data-alt-en="33rd Contemporary Music Festival in Daejeon poster" decoding="async">
         <div>
         <h3 data-en="33rd Contemporary Music Festival in Daejeon">제33회 대전현대음악제</h3>
         <p data-en="‘Order and Chaos’ (violin, piano)">‘질서와 혼돈’ (바이올린, 피아노)</p>
@@ -403,7 +404,7 @@ section{grid-template-columns:minmax(0,1fr);gap:14px;margin-top:44px}
         <p><span data-en="Joined 2026.12, development planned">2026.12 합류, 개발 예정</span></p>
       </article>
       <article>
-        <img src="images/whetstone-warrior.jpg" width="757" height="426" alt="숫돌전사 대표 이미지" data-alt-en="Whetstone Warrior key art" loading="lazy" decoding="async">
+        <img src="images/whetstone-warrior.jpg" width="757" height="426" alt="숫돌전사 대표 이미지" data-alt-en="Whetstone Warrior key art" decoding="async">
         <h3 data-en="Whetstone Warrior">숫돌전사</h3>
         <p data-en="2D running action: fight giant monsters with a bladeless greatsword">날 없는 대검으로 괴수와 싸우는 2D 러닝 액션</p>
         <p data-en="All sound effects and music (Unity)">효과음, 배경음악 총괄 (Unity)</p>
@@ -584,8 +585,13 @@ document.querySelectorAll(".share-wrap").forEach(wrap => {
     if (!await copyText(url)) return;
     showCopied(trigger, url, isEn ? "Link copied" : "링크 복사됨");
   });
-  pdfBtn.addEventListener("click", () => {
+  pdfBtn.addEventListener("click", async () => {
     close();
+    await Promise.all([...document.images].map(img => {
+      img.loading = "eager";
+      if (img.complete) return null;
+      return new Promise(r => { img.addEventListener("load", r, { once: true }); img.addEventListener("error", r, { once: true }); });
+    }));
     window.print();
   });
   document.addEventListener("click", e => {
