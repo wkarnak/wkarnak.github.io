@@ -246,54 +246,54 @@ section{grid-template-columns:minmax(0,1fr);gap:14px;margin-top:44px}
 .half>section:first-child{margin-top:72px}
 }
 /* 인쇄 및 PDF 저장용 스타일: 웹과 동일한 2단 구성을 2페이지(A4)에 깔끔하게 맞춤 */
-@page{size:A4;margin:12mm}
+@page{size:A4;margin:10mm}
 @media print{
   :root{color-scheme:light;--bg:#fff;--ink:#161616;--soft:#555;--line:#ccc}
   nav,.play::after,.copy-btn,.slider-ui,.games-note,iframe,.portfolio:not(:has(.slide)){display:none!important}
-  body{font-size:8.5pt;line-height:1.45}
+  body{font-size:8.2pt;line-height:1.42}
   main{width:100%;max-width:none;padding:0}
-  .bar{margin-bottom:8px}
-  .site-url{font-size:8.5pt}
-  .top{display:grid;grid-template-columns:1.45fr 1fr;gap:0 28px;align-items:end;break-inside:avoid}
+  .bar{margin-bottom:6px}
+  .site-url{font-size:8.2pt}
+  .top{display:grid;grid-template-columns:1.45fr 1fr;gap:0 24px;align-items:end;break-inside:avoid}
   .top .tools{margin-top:0}
   .tools li{grid-template-columns:68px minmax(0,1fr)}
-  .tools li+li{margin-top:3px}
-  .me{gap:14px}
-  .me img{width:76px;height:76px}
-  .contact{gap:4px 14px;margin-top:10px;font-size:8.5pt}
-  h1{font-size:20pt}
-  h1+p{margin-top:3px}
+  .tools li+li{margin-top:2px}
+  .me{gap:12px}
+  .me img{width:68px;height:68px}
+  .contact{gap:3px 13px;margin-top:8px;font-size:8.2pt}
+  h1{font-size:19pt}
+  h1+p{margin-top:2px}
   h2{font-size:9.5pt;line-height:1.4;break-after:avoid}
-  h3{font-size:11pt;line-height:1.35;margin-bottom:3px;break-after:avoid}
-  section{display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin-top:18px;padding-top:10px}
-  .projects{gap:12px;margin-top:18px}
-  .pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 28px;align-items:start}
+  h3{font-size:10.5pt;line-height:1.35;margin-bottom:2px;break-after:avoid}
+  section{display:grid;grid-template-columns:minmax(0,1fr);gap:9px;margin-top:14px;padding-top:8px}
+  .projects{gap:10px;margin-top:14px}
+  .pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 24px;align-items:start}
   .half{display:block}
   /* 2페이지 시작점: 자격증·교육 / 학력·기타경력 블록을 새 페이지에서 깔끔하게 시작 */
   main>.pair{break-before:page;padding-top:2px}
   main>.pair .half>section:first-child{margin-top:0}
-  .half>section{margin-top:20px;break-inside:avoid}
-  article{margin-top:14px;padding-top:12px;break-inside:avoid}
+  .half>section{margin-top:18px;break-inside:avoid}
+  article{margin-top:11px;padding-top:10px;break-inside:avoid}
   .half>article:first-child{margin-top:0;padding-top:0;border-top:0}
-  img{margin-bottom:8px}
-  .play{margin-bottom:8px}
-  .poster{display:grid;grid-template-columns:36% minmax(0,1fr);gap:0 14px;align-items:start}
-  .poster img{margin:0}
-  article ul{margin-top:7px}
+  img{margin-bottom:7px}
+  .play{margin-bottom:7px}
+  .projects article:not(.poster) img{max-height:148px}
+  .poster{display:grid;grid-template-columns:34% minmax(0,1fr);gap:0 14px;align-items:start}
+  .poster img{width:auto;max-width:100%;max-height:152px;object-fit:contain;margin:0}
+  article ul{margin-top:6px}
   .list li{gap:10px;break-inside:avoid}
-  .list li+li{margin-top:4px}
+  .list li+li{margin-top:3px}
   .slides{display:grid;grid-template-columns:1fr 1fr;gap:16px;overflow:visible}
   .slide{flex:auto;break-inside:avoid}
-  .games{margin-top:24px;break-inside:avoid}
+  .games{margin-top:22px;break-inside:avoid}
   .games li>div[class]{padding-left:28px;text-indent:-28px}
   .games [class]::before{margin-right:12px}
   .games .s2::before{width:24px;margin-right:4px}
   a,.copy{text-decoration:none}
   /* 영문은 문장이 길어 2페이지에 깔끔하게 맞추기 위한 미세 조정 */
-  html[lang="en"] body{font-size:7.8pt;line-height:1.38}
-  html[lang="en"] .projects article:not(.poster) img{max-height:142px}
-  html[lang="en"] .poster img{width:auto;max-width:100%;max-height:155px;object-fit:contain}
-  html[lang="en"] .list li+li{margin-top:3px}
+  html[lang="en"] body{font-size:7.6pt;line-height:1.36}
+  html[lang="en"] .projects article:not(.poster) img{max-height:132px}
+  html[lang="en"] .poster img{max-height:142px}
   /* 인쇄 시 CSS mask가 검은 네모로 깨지는 현상 방지: SVG를 직접 background로 출력 */
   .sv::before,.ml::before,.ig::before,.yt::before,.gh::before,.x::before,.in::before,.st::before,.dc::before,.sw::before,.s2::before,.bn::before,.rg::before{width:13px;height:13px;margin-right:6px;vertical-align:-2px;-webkit-mask:none;mask:none;background:var(--logo) center/contain no-repeat;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
