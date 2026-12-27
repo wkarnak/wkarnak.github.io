@@ -246,31 +246,31 @@ section{grid-template-columns:minmax(0,1fr);gap:14px;margin-top:44px}
 .half>section:first-child{margin-top:72px}
 }
 /* 인쇄 및 PDF 저장용 스타일: 웹과 동일한 2단 구성을 2페이지(A4)에 깔끔하게 맞춤 */
-@page{size:A4;margin:10mm}
+@page{size:A4;margin:0}
 @media print{
   :root{color-scheme:light;--bg:#fff;--ink:#161616;--soft:#555;--line:#ccc}
   nav,.play::after,.copy-btn,.slider-ui,.games-note,iframe,.portfolio:not(:has(.slide)){display:none!important}
-  body{font-size:8.2pt;line-height:1.42}
-  main{width:100%;max-width:none;padding:0}
+  body{font-size:8.4pt;line-height:1.44}
+  main{width:100%;max-width:none;padding:12mm 13mm}
   .bar{margin-bottom:6px}
-  .site-url{font-size:8.2pt}
+  .site-url{font-size:8.4pt}
   .top{display:grid;grid-template-columns:1.45fr 1fr;gap:0 24px;align-items:end;break-inside:avoid}
   .top .tools{margin-top:0}
   .tools li{grid-template-columns:68px minmax(0,1fr)}
   .tools li+li{margin-top:2px}
   .me{gap:12px}
-  .me img{width:68px;height:68px}
-  .contact{gap:3px 13px;margin-top:8px;font-size:8.2pt}
-  h1{font-size:19pt}
+  .me img{width:70px;height:70px}
+  .contact{gap:3px 13px;margin-top:8px;font-size:8.4pt}
+  h1{font-size:19.5pt}
   h1+p{margin-top:2px}
   h2{font-size:9.5pt;line-height:1.4;break-after:avoid}
-  h3{font-size:10.5pt;line-height:1.35;margin-bottom:2px;break-after:avoid}
-  section{display:grid;grid-template-columns:minmax(0,1fr);gap:9px;margin-top:14px;padding-top:8px}
-  .projects{gap:10px;margin-top:14px}
+  h3{font-size:10.8pt;line-height:1.35;margin-bottom:2px;break-after:avoid}
+  section{display:grid;grid-template-columns:minmax(0,1fr);gap:9px;margin-top:15px;padding-top:9px}
+  .projects{gap:10px;margin-top:15px}
   .pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 24px;align-items:start}
   .half{display:block}
-  /* 2페이지 시작점: 자격증·교육 / 학력·기타경력 블록을 새 페이지에서 깔끔하게 시작 */
-  main>.pair{break-before:page;padding-top:2px}
+  /* 2페이지 시작점: 브라우저 기본 머리글/바닥글 제거(@page margin:0)에 맞춰 상단 여백 여유 있게 부여 */
+  main>.pair{break-before:page;padding-top:18mm}
   main>.pair .half>section:first-child{margin-top:0}
   .half>section{margin-top:18px;break-inside:avoid}
   article{margin-top:11px;padding-top:10px;break-inside:avoid}
