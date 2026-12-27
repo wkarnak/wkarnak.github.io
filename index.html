@@ -156,8 +156,13 @@ h1+p{margin-top:8px;color:var(--soft)}
 .site-url[data-copied]::after{top:calc(100% + 4px);left:0;transform:none}
 nav{display:flex;align-items:center;gap:18px}
 nav a{padding:9px 0;color:var(--soft);text-decoration:none}nav a[aria-current]{color:var(--ink);font-weight:600;text-decoration:underline}
-.share{position:relative;padding:9px 0 9px 18px;border:0;border-left:1px solid var(--line);background:none;font:inherit;color:var(--soft);cursor:pointer;line-height:1}.share:hover{color:var(--ink)}
+.share-wrap{position:relative;padding-left:18px;border-left:1px solid var(--line)}
+.share{position:relative;padding:9px 0;border:0;background:none;font:inherit;color:var(--soft);cursor:pointer;line-height:1}.share:hover,.share[aria-expanded="true"]{color:var(--ink)}
 .share[data-copied]::after{top:calc(100% + 4px);left:auto;right:0;transform:none}
+.share-menu{position:absolute;top:calc(100% + 4px);right:0;z-index:10;min-width:128px;padding:4px;border:1px solid var(--line);border-radius:6px;background:var(--bg);box-shadow:0 6px 20px rgba(0,0,0,.08)}
+.share-menu[hidden]{display:none}
+.share-menu button{display:block;width:100%;padding:8px 12px;border:0;border-radius:4px;background:none;color:var(--ink);font:inherit;font-size:14px;line-height:1.4;text-align:left;white-space:nowrap;cursor:pointer}
+.share-menu button:hover{background:color-mix(in srgb,var(--ink) 7%,transparent)}
 /* 포트폴리오 슬라이더: .slide가 1개 이상 들어가면 자동 활성화 */
 .sec-head{display:flex;justify-content:space-between;align-items:center;gap:16px}
 .portfolio:has(.slide){grid-template-columns:minmax(0,1fr);gap:18px}
@@ -287,7 +292,7 @@ section{grid-template-columns:minmax(0,1fr);gap:14px;margin-top:44px}
   <!-- 상단 주소·언어·공유 바: 주소 끝이 #en 이면 영어로 열립니다 -->
   <div class="bar">
     <button type="button" class="site-url copy" data-copy="https://wkarnak.github.io/" title="클릭하여 주소 복사" data-title-en="Click to copy URL">wkarnak.github.io</button>
-    <nav aria-label="언어 / Language"><a href="#ko" lang="ko">한국어</a><a href="#en" lang="en">English</a><button type="button" class="share" data-en="Share" title="페이지 공유 또는 링크 복사" data-title-en="Share page or copy link">공유</button></nav>
+    <nav aria-label="언어 / Language"><a href="#ko" lang="ko">한국어</a><a href="#en" lang="en">English</a><div class="share-wrap"><button type="button" class="share" aria-haspopup="menu" aria-expanded="false" data-en="Share">공유</button><div class="share-menu" role="menu" hidden><button type="button" role="menuitem" class="share-link" data-en="Share link">링크 공유</button><button type="button" role="menuitem" class="share-pdf" data-en="Save as PDF">PDF 저장</button></div></div></nav>
   </div>
   <header class="top">
   <div>
@@ -549,8 +554,23 @@ document.querySelectorAll("[data-copy]").forEach(btn => {
     showCopied(btn, btn.dataset.copy, msg);
   });
 });
-document.querySelectorAll(".share").forEach(btn => {
-  btn.addEventListener("click", async () => {
+document.querySelectorAll(".share-wrap").forEach(wrap => {
+  const trigger = wrap.querySelector(".share");
+  const menu = wrap.querySelector(".share-menu");
+  const linkBtn = wrap.querySelector(".share-link");
+  const pdfBtn = wrap.querySelector(".share-pdf");
+  const close = () => {
+    menu.hidden = true;
+    trigger.setAttribute("aria-expanded", "false");
+  };
+  trigger.addEventListener("click", e => {
+    e.stopPropagation();
+    const open = menu.hidden;
+    menu.hidden = !open;
+    trigger.setAttribute("aria-expanded", String(open));
+  });
+  linkBtn.addEventListener("click", async () => {
+    close();
     const isEn = document.documentElement.lang === "en";
     const url = isEn ? "https://wkarnak.github.io/#en" : "https://wkarnak.github.io/";
     if (navigator.share) {
@@ -562,7 +582,20 @@ document.querySelectorAll(".share").forEach(btn => {
       }
     }
     if (!await copyText(url)) return;
-    showCopied(btn, url, isEn ? "Link copied" : "링크 복사됨");
+    showCopied(trigger, url, isEn ? "Link copied" : "링크 복사됨");
+  });
+  pdfBtn.addEventListener("click", () => {
+    close();
+    window.print();
+  });
+  document.addEventListener("click", e => {
+    if (!wrap.contains(e.target)) close();
+  });
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape" && !menu.hidden) {
+      close();
+      trigger.focus();
+    }
   });
 });
 }
