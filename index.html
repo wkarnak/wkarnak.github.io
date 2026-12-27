@@ -275,9 +275,9 @@ section{grid-template-columns:minmax(0,1fr);gap:14px;margin-top:44px}
   .half>section{margin-top:18px;break-inside:avoid}
   article{margin-top:11px;padding-top:10px;break-inside:avoid}
   .half>article:first-child{margin-top:0;padding-top:0;border-top:0}
-  img{margin-bottom:7px}
+  img{margin-bottom:7px;object-fit:contain}
   .play{margin-bottom:7px}
-  .projects article:not(.poster) img{max-height:148px}
+  .projects article:not(.poster) img{width:100%;height:auto;max-height:none;aspect-ratio:16/9}
   .poster{display:grid;grid-template-columns:34% minmax(0,1fr);gap:0 14px;align-items:start}
   .poster img{width:auto;max-width:100%;max-height:152px;object-fit:contain;margin:0}
   article ul{margin-top:6px}
@@ -290,9 +290,9 @@ section{grid-template-columns:minmax(0,1fr);gap:14px;margin-top:44px}
   .games [class]::before{margin-right:12px}
   .games .s2::before{width:24px;margin-right:4px}
   a,.copy{text-decoration:none}
-  /* 영문은 문장이 길어 2페이지에 깔끔하게 맞추기 위한 미세 조정 */
-  html[lang="en"] body{font-size:7.6pt;line-height:1.36}
-  html[lang="en"] .projects article:not(.poster) img{max-height:132px}
+  /* 영문은 문장이 길어 2페이지에 맞추되 이미지가 잘리지 않도록 비율 유지 축소 */
+  html[lang="en"] body{font-size:7.6pt;line-height:1.35}
+  html[lang="en"] .projects article:not(.poster) img{width:auto;max-width:100%;max-height:148px}
   html[lang="en"] .poster img{max-height:142px}
   /* 인쇄 시 CSS mask가 검은 네모로 깨지는 현상 방지: SVG를 직접 background로 출력 */
   .sv::before,.ml::before,.ig::before,.yt::before,.gh::before,.x::before,.in::before,.st::before,.dc::before,.sw::before,.s2::before,.bn::before,.rg::before{width:13px;height:13px;margin-right:6px;vertical-align:-2px;-webkit-mask:none;mask:none;background:var(--logo) center/contain no-repeat;-webkit-print-color-adjust:exact;print-color-adjust:exact}
