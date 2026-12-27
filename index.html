@@ -157,6 +157,24 @@ nav{display:flex;align-items:center;gap:18px}
 nav a{padding:9px 0;color:var(--soft);text-decoration:none}nav a[aria-current]{color:var(--ink);font-weight:600;text-decoration:underline}
 .share{position:relative;padding:9px 0 9px 18px;border:0;border-left:1px solid var(--line);background:none;font:inherit;color:var(--soft);cursor:pointer;line-height:1}.share:hover{color:var(--ink)}
 .share[data-copied]::after{top:calc(100% + 4px);left:auto;right:0;transform:none}
+/* 포트폴리오 슬라이더: .slide가 1개 이상 들어가면 자동 활성화 */
+.sec-head{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.portfolio:has(.slide){grid-template-columns:minmax(0,1fr);gap:18px}
+.portfolio:has(.slide) .soon{display:none}
+.portfolio:not(:has(.slide)) .slider-ui,.portfolio:not(:has(.slide)) .slides{display:none}
+.portfolio:not(:has(.slide:nth-child(2))) .slider-ui{display:none}
+.slider-ui{display:flex;align-items:center;gap:8px}
+.slider-count{font-size:14px;color:var(--soft);margin-right:4px;font-variant-numeric:tabular-nums}
+.slider-btn{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border:1px solid var(--line);border-radius:50%;background:none;color:var(--ink);font:inherit;line-height:1;cursor:pointer}
+.slider-btn:hover:not(:disabled){border-color:var(--ink)}
+.slider-btn:disabled{opacity:.3;cursor:default}
+.slides{display:flex;gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:4px}
+.slides::-webkit-scrollbar{display:none}
+.slides:focus-visible{outline:2px solid;outline-offset:4px}
+.slide{flex:0 0 min(86%,520px);scroll-snap-align:start;margin-top:0;padding-top:0;border-top:0}
+.slides:not(:has(.slide:nth-child(2))) .slide{flex:0 1 640px}
+.slide h3{font-size:20px;line-height:1.4;margin-bottom:6px}
+@media(min-width:1024px){.slides{gap:28px}.slide{flex:0 0 520px}.slide h3{font-size:22px}}
 /* 모든 섹션이 같은 형식: 왼쪽 제목, 오른쪽 내용 */
 section{display:grid;grid-template-columns:180px minmax(0,1fr);gap:16px 32px;margin-top:56px;padding-top:20px;border-top:1px solid var(--ink)}
 h2,h3{font-size:16px;font-weight:600;line-height:1.7}
@@ -220,7 +238,9 @@ section{grid-template-columns:minmax(0,1fr);gap:14px;margin-top:44px}
 /* 인쇄 및 PDF 저장용 스타일 */
 @media print{
   :root{color-scheme:light;--bg:#fff;--ink:#161616;--soft:#555;--line:#ccc}
-  nav,.play::after,.copy-btn,iframe{display:none!important}
+  nav,.play::after,.copy-btn,.slider-ui,iframe{display:none!important}
+  .slides{display:grid;grid-template-columns:1fr 1fr;gap:24px;overflow:visible}
+  .slide{flex:auto}
   body{font-size:10.5pt;line-height:1.55}
   main{width:100%;max-width:none;padding:0}
   .bar{margin-bottom:14px}
@@ -274,9 +294,30 @@ section{grid-template-columns:minmax(0,1fr);gap:14px;margin-top:44px}
   </ul>
   </header>
 
-  <section>
-    <h2 data-en="Portfolio">포트폴리오</h2>
-    <p><span data-en="Coming soon">추후 추가 예정</span></p>
+  <section class="portfolio">
+    <div class="sec-head">
+      <h2 data-en="Portfolio">포트폴리오</h2>
+      <div class="slider-ui" aria-label="포트폴리오 이동" data-aria-en="Portfolio navigation">
+        <span class="slider-count" aria-live="polite">1 / 1</span>
+        <button type="button" class="slider-btn prev" aria-label="이전 항목" data-aria-en="Previous item">←</button>
+        <button type="button" class="slider-btn next" aria-label="다음 항목" data-aria-en="Next item">→</button>
+      </div>
+    </div>
+    <p class="soon"><span data-en="Coming soon">추후 추가 예정</span></p>
+    <!--
+      포트폴리오 추가 방법: 아래 <article class="slide"> 블록을 복사해서 .slides 안에 넣으면
+      "추후 추가 예정"은 자동으로 숨겨지고 좌우 슬라이더가 활성화됩니다. (VIDEO_ID만 YouTube ID로 교체)
+
+      <article class="slide">
+        <a class="play" href="https://www.youtube.com/watch?v=VIDEO_ID" target="_blank" rel="noopener noreferrer" data-video="VIDEO_ID" aria-label="제목 영상 재생" data-aria-en="Play Title video">
+          <img src="https://i.ytimg.com/vi/VIDEO_ID/hqdefault.jpg" width="480" height="360" alt="" loading="lazy" decoding="async">
+        </a>
+        <h3 data-en="English Title">한국어 제목</h3>
+        <p data-en="Short English description (role, tools)">한 줄 설명 (역할, 사용 툴 등)</p>
+        <p><span>2026.12</span></p>
+      </article>
+    -->
+    <div class="slides" tabindex="0" role="region" aria-label="포트폴리오 목록" data-aria-en="Portfolio items"></div>
   </section>
 
   <section class="projects">
@@ -285,7 +326,7 @@ section{grid-template-columns:minmax(0,1fr);gap:14px;margin-top:44px}
     <div class="pair">
       <div class="half">
       <article>
-        <a class="play" href="https://www.youtube.com/watch?v=hl2brb3P9Hw" target="_blank" rel="noopener noreferrer" data-video="hl2brb3P9Hw" aria-label="Project : KAMA 게임 영상 재생" data-aria-en="Play Project : KAMA gameplay video"><img src="images/kama.jpg" width="757" height="426" alt="" fetchpriority="high" decoding="async"></a>
+        <a class="play" href="https://www.youtube.com/watch?v=hl2brb3P9Hw" target="_blank" rel="noopener noreferrer" data-video="hl2brb3P9Hw" data-video-title-ko="Project : KAMA 게임 영상" data-video-title-en="Project : KAMA gameplay video" aria-label="Project : KAMA 게임 영상 재생" data-aria-en="Play Project : KAMA gameplay video"><img src="images/kama.jpg" width="757" height="426" alt="" fetchpriority="high" decoding="async"></a>
         <h3>Project : KAMA</h3>
         <p data-en="3D quarter-view speed action: play a yokai agent and break through by chaining kills">요괴 요원이 되어 적을 연달아 베며 돌파하는 3D 쿼터뷰 스피드 액션</p>
         <p data-en="Sound lead: sound effects, music and middleware integration (Unity, FMOD)">효과음, 배경음악, 미들웨어 적용 등 사운드 총괄 (Unity, FMOD)</p>
@@ -502,19 +543,66 @@ document.querySelectorAll(".share").forEach(btn => {
   });
 });
 }
-// 그림을 누르면 유튜브로 가지 않고 그 자리에서 영상을 재생
+// 그림을 누르면 유튜브로 가지 않고 그 자리에서 영상을 재생 (다른 재생 중인 영상은 자동 정지)
 document.querySelectorAll('.play').forEach(a=>a.addEventListener('click',e=>{
   if(e.ctrlKey||e.metaKey||e.shiftKey)return;
   e.preventDefault();
+  document.querySelectorAll('iframe').forEach(other=>{if(other._restore)other.replaceWith(other._restore)});
+  const h=a.closest('article')?.querySelector('h3');
   const f=document.createElement('iframe');
   f.src='https://www.youtube-nocookie.com/embed/'+a.dataset.video+'?autoplay=1&rel=0';
-  f.dataset.titleKo='Project : KAMA 게임 영상';
-  f.dataset.titleEn='Project : KAMA gameplay video';
+  f.dataset.titleKo=a.dataset.videoTitleKo||((h?.dataset.ko||h?.textContent||'포트폴리오')+' 영상');
+  f.dataset.titleEn=a.dataset.videoTitleEn||((h?.dataset.en||h?.textContent||'Portfolio')+' video');
   f.title=document.documentElement.lang==='en'?f.dataset.titleEn:f.dataset.titleKo;
   f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;
   f.referrerPolicy='strict-origin-when-cross-origin';
+  f._restore=a;
   a.replaceWith(f);f.focus();
 }));
+// 포트폴리오 슬라이더 (슬라이드가 추가되면 자동 활성화)
+document.querySelectorAll(".portfolio").forEach(sec=>{
+  const track=sec.querySelector(".slides");
+  const slides=[...sec.querySelectorAll(".slide")];
+  if(!track||!slides.length)return;
+  const count=sec.querySelector(".slider-count");
+  const prev=sec.querySelector(".prev");
+  const next=sec.querySelector(".next");
+  let index=0;
+  const stopOffscreen=()=>{
+    const tr=track.getBoundingClientRect();
+    track.querySelectorAll("iframe").forEach(f=>{
+      const fr=f.getBoundingClientRect();
+      if((fr.right<=tr.left+40||fr.left>=tr.right-40)&&f._restore)f.replaceWith(f._restore);
+    });
+  };
+  const sync=()=>{
+    const left=track.scrollLeft;
+    let best=0,dist=Infinity;
+    slides.forEach((s,i)=>{
+      const d=Math.abs(s.offsetLeft-track.offsetLeft-left);
+      if(d<dist){dist=d;best=i}
+    });
+    index=best;
+    if(count)count.textContent=(index+1)+" / "+slides.length;
+    if(prev)prev.disabled=index<=0;
+    if(next)next.disabled=index>=slides.length-1||track.scrollLeft+track.clientWidth>=track.scrollWidth-2;
+    stopOffscreen();
+  };
+  const go=to=>{
+    const i=Math.max(0,Math.min(slides.length-1,to));
+    track.scrollTo({left:slides[i].offsetLeft-track.offsetLeft,behavior:"smooth"});
+  };
+  prev?.addEventListener("click",()=>go(index-1));
+  next?.addEventListener("click",()=>go(index+1));
+  track.addEventListener("keydown",e=>{
+    if(e.key==="ArrowLeft"){e.preventDefault();go(index-1)}
+    if(e.key==="ArrowRight"){e.preventDefault();go(index+1)}
+  });
+  let timer;
+  track.addEventListener("scroll",()=>{clearTimeout(timer);timer=setTimeout(sync,80)},{passive:true});
+  addEventListener("resize",sync);
+  sync();
+});
 </script>
 <!-- 방문자 수: https://wkarnak.goatcounter.com 에서 확인 -->
 <script data-goatcounter="https://wkarnak.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
