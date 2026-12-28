@@ -185,9 +185,9 @@ nav a{padding:9px 0;color:var(--soft);text-decoration:none;white-space:nowrap}na
 .slides{display:flex;gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:4px}
 .slides::-webkit-scrollbar{display:none}
 .slides:focus-visible{outline:2px solid;outline-offset:4px}
-.slide{flex:0 0 min(86%,520px);scroll-snap-align:start;margin-top:0;padding-top:0;border-top:0}
+.slide{position:relative;flex:0 0 min(86%,520px);scroll-snap-align:start;margin-top:0;padding-top:0;border-top:0}
 .slides:not(:has(.slide:nth-child(2))) .slide{flex:0 1 640px}
-.slide h3{font-size:20px;line-height:1.4;margin-bottom:6px}
+.slide h3{font-size:20px;line-height:1.4;margin-bottom:6px}.slide.empty .coming-soon{margin:0}
 @media(min-width:1024px){.slides{gap:28px}.slide{flex:0 0 520px}.slide h3{font-size:22px}}
 /* 모든 섹션이 같은 형식: 왼쪽 제목, 오른쪽 내용 */
 section{display:grid;grid-template-columns:180px minmax(0,1fr);gap:16px 32px;margin-top:56px;padding-top:20px;border-top:1px solid var(--ink)}
@@ -269,7 +269,7 @@ main{width:min(100% - 72px,860px);padding:56px 0}
 @page{size:A4;margin:14mm 12mm}
 @media print{
   :root,:root[data-theme]{color-scheme:light;--bg:#fff;--ink:#161616;--soft:#555;--line:#ccc}
-  nav,.play::after,.copy-btn,.slider-ui,.games-note,iframe,.portfolio:not(:has(.slide)){display:none!important}
+  nav,.play::after,.copy-btn,.slider-ui,.games-note,iframe,.slide.empty,.portfolio:not(:has(.slide:not(.empty))){display:none!important}
   body{font-size:8.2pt;line-height:1.42}
   main{width:100%;max-width:none;padding:0}
   .bar{margin-bottom:6px}
@@ -366,8 +366,8 @@ main{width:min(100% - 72px,860px);padding:56px 0}
     </div>
     <p class="soon"><span data-en="Coming soon">추후 추가 예정</span></p>
     <!--
-      포트폴리오 추가 방법: 아래 <article class="slide"> 블록을 복사해서 .slides 안에 넣으면
-      "추후 추가 예정"은 자동으로 숨겨지고 좌우 슬라이더가 활성화됩니다. (VIDEO_ID만 YouTube ID로 교체)
+      포트폴리오 추가 방법: .slides 안의 <article class="slide empty"> (COMING SOON) 한 줄을
+      아래 <article class="slide"> 블록으로 바꾸면 됩니다. (VIDEO_ID만 YouTube ID로 교체)
 
       <article class="slide">
         <a class="play" href="https://www.youtube.com/watch?v=VIDEO_ID" target="_blank" rel="noopener noreferrer" data-video="VIDEO_ID" aria-label="제목 영상 재생" data-aria-en="Play Title video">
@@ -378,7 +378,11 @@ main{width:min(100% - 72px,860px);padding:56px 0}
         <p><span>2026.12</span></p>
       </article>
     -->
-    <div class="slides" tabindex="0" role="region" aria-label="포트폴리오 목록" data-aria-en="Portfolio items"></div>
+    <div class="slides" tabindex="0" role="region" aria-label="포트폴리오 목록" data-aria-en="Portfolio items">
+      <article class="slide empty"><div class="coming-soon" aria-hidden="true">COMING SOON</div><p class="sr-only" data-en="Coming soon">추후 추가 예정</p></article>
+      <article class="slide empty"><div class="coming-soon" aria-hidden="true">COMING SOON</div><p class="sr-only" data-en="Coming soon">추후 추가 예정</p></article>
+      <article class="slide empty"><div class="coming-soon" aria-hidden="true">COMING SOON</div><p class="sr-only" data-en="Coming soon">추후 추가 예정</p></article>
+    </div>
   </section>
 
   <section class="projects">
@@ -720,21 +724,23 @@ document.querySelectorAll(".portfolio").forEach(sec=>{
       const d=Math.abs(s.offsetLeft-track.offsetLeft-left);
       if(d<dist){dist=d;best=i}
     });
-    index=best;
+    const end=left>2&&left+track.clientWidth>=track.scrollWidth-2; // 끝까지 넘기면 마지막 번호로
+    index=end?slides.length-1:best;
     if(count)count.textContent=(index+1)+" / "+slides.length;
     if(prev)prev.disabled=index<=0;
-    if(next)next.disabled=index>=slides.length-1||track.scrollLeft+track.clientWidth>=track.scrollWidth-2;
+    if(next)next.disabled=index>=slides.length-1;
     stopOffscreen();
   };
-  const go=to=>{
-    const i=Math.max(0,Math.min(slides.length-1,to));
-    track.scrollTo({left:slides[i].offsetLeft-track.offsetLeft,behavior:"smooth"});
+  const go=dir=>{ // 지금 위치에서 바로 앞(-1), 바로 뒤(1) 카드로 이동
+    const at=slides.map(s=>s.offsetLeft-track.offsetLeft),left=track.scrollLeft;
+    const to=dir>0?at.find(x=>x>left+2):at.filter(x=>x<left-2).pop();
+    if(to!==undefined)track.scrollTo({left:to,behavior:"smooth"});
   };
-  prev?.addEventListener("click",()=>go(index-1));
-  next?.addEventListener("click",()=>go(index+1));
+  prev?.addEventListener("click",()=>go(-1));
+  next?.addEventListener("click",()=>go(1));
   track.addEventListener("keydown",e=>{
-    if(e.key==="ArrowLeft"){e.preventDefault();go(index-1)}
-    if(e.key==="ArrowRight"){e.preventDefault();go(index+1)}
+    if(e.key==="ArrowLeft"){e.preventDefault();go(-1)}
+    if(e.key==="ArrowRight"){e.preventDefault();go(1)}
   });
   let timer;
   track.addEventListener("scroll",()=>{clearTimeout(timer);timer=setTimeout(sync,80)},{passive:true});
