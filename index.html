@@ -259,7 +259,7 @@ section{grid-template-columns:minmax(0,1fr);gap:14px;margin-top:44px}
 @page{size:A4;margin:14mm 12mm}
 @media print{
   :root,:root[data-theme]{color-scheme:light;--bg:#fff;--ink:#161616;--soft:#555;--line:#ccc}
-  nav,.play::after,.copy-btn,.slider-ui,.games-note,.coming-soon,iframe,.portfolio:not(:has(.slide)){display:none!important}
+  nav,.play::after,.copy-btn,.slider-ui,.games-note,iframe,.portfolio:not(:has(.slide)){display:none!important}
   body{font-size:8.2pt;line-height:1.42}
   main{width:100%;max-width:none;padding:0}
   .bar{margin-bottom:6px}
@@ -287,7 +287,10 @@ section{grid-template-columns:minmax(0,1fr);gap:14px;margin-top:44px}
   .half>article:first-child{margin-top:0;padding-top:0;border-top:0}
   img{margin-bottom:7px;object-fit:contain}
   .play{margin-bottom:7px}
-  .projects article:not(.poster) img{width:100%;height:auto;max-height:none;aspect-ratio:16/9}
+  /* COMING SOON은 2페이지에 맞도록 포스터처럼 글 왼쪽에 작게 */
+  article:has(>.coming-soon){display:grid;grid-template-columns:34% minmax(0,1fr);grid-template-rows:auto auto 1fr;gap:0 14px}
+  .coming-soon{grid-row:1/4;margin:0;font-size:6.5pt;letter-spacing:.16em;text-indent:.16em;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .projects article:not(.poster) img{width:auto;max-width:100%;height:auto;max-height:166px;aspect-ratio:16/9}
   .poster{display:grid;grid-template-columns:34% minmax(0,1fr);gap:0 14px;align-items:start}
   .poster img{width:auto;max-width:100%;max-height:152px;object-fit:contain;margin:0}
   article ul{margin-top:6px}
