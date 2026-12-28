@@ -198,6 +198,10 @@ article{margin-top:32px;padding-top:28px;border-top:1px solid var(--line)}
 /* 폰과 태블릿에서는 두 반쪽을 풀어서 한 줄로 */
 .pair{display:flex;flex-direction:column}.half{display:contents}.last{order:1}
 article ul{margin-top:14px}
+.tabs{display:flex;gap:18px;margin-top:14px}.tabs[hidden],.tab-panel[hidden]{display:none}
+.tabs button{padding:4px 0;border:0;background:none;color:var(--soft);font:inherit;cursor:pointer}.tabs button:hover{color:var(--ink)}
+.tabs [aria-selected="true"]{color:var(--ink);font-weight:600;text-decoration:underline;text-underline-offset:4px}
+.tabs:not([hidden])~.tab-panel ul{margin-top:6px}
 /* 게임 대표 이미지: 제목 위, 칸 너비에 맞춰 16:9 */
 img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;margin-bottom:16px}
 .coming-soon{display:flex;align-items:center;justify-content:center;width:100%;aspect-ratio:16/9;margin-bottom:16px;background:#0a0a0a;box-shadow:inset 0 0 0 1px var(--soon-line);color:rgba(255,255,255,.88);font-size:clamp(13px,2.2vw,15px);font-weight:600;letter-spacing:.24em;text-indent:.24em;-webkit-font-smoothing:antialiased;-webkit-user-select:none;user-select:none}
@@ -289,7 +293,8 @@ section{grid-template-columns:minmax(0,1fr);gap:14px;margin-top:44px}
   .projects article:not(.poster) img{width:100%;height:auto;max-height:none;aspect-ratio:16/9}
   .poster{display:grid;grid-template-columns:34% minmax(0,1fr);gap:0 14px;align-items:start}
   .poster img{width:auto;max-width:100%;max-height:152px;object-fit:contain;margin:0}
-  article ul{margin-top:6px}
+  article ul,.tabs:not([hidden])~.tab-panel ul{margin-top:6px}
+  .tabs{display:none!important}.tab-panel[hidden]{display:block}
   .list li{gap:10px;break-inside:avoid}
   .list li+li{margin-top:3px}
   .slides{display:grid;grid-template-columns:1fr 1fr;gap:16px;overflow:visible}
@@ -379,17 +384,21 @@ section{grid-template-columns:minmax(0,1fr);gap:14px;margin-top:44px}
         <p data-en="3D quarter-view speed action: play a yokai agent and break through by chaining kills">요괴 요원이 되어 적을 연달아 베며 돌파하는 3D 쿼터뷰 스피드 액션</p>
         <p data-en="Sound lead: sound effects, music and middleware integration (Unity, FMOD)">효과음, 배경음악, 미들웨어 적용 등 사운드 총괄 (Unity, FMOD)</p>
         <p><span data-en="Team INDIEDENT, graduation project at Chungkang College of Cultural Industries&lt;br>Joined 2025.12, developed 2026.03 - 2026.12&lt;br>STOVE demo in preparation">팀 인디던트, 청강문화산업대학교 졸업작품<br>2025.12 합류, 2026.03 - 2026.12 개발<br>STOVE 데모 업로드 준비 중</span></p>
-        <ul class="list">
+        <div class="tabs" role="tablist" aria-label="카마 이력" data-aria-en="KAMA history" hidden>
+          <button type="button" role="tab" id="kama-awards-tab" aria-controls="kama-awards" aria-selected="true" data-en="Awards">수상 이력</button>
+          <button type="button" role="tab" id="kama-shows-tab" aria-controls="kama-shows" aria-selected="false" tabindex="-1" data-en="Exhibitions">전시 이력</button>
+        </div>
+        <div class="tab-panel" id="kama-awards" role="tabpanel" aria-labelledby="kama-awards-tab"><ul class="list">
           <li><div data-en="2026 BIC Festival Awards, Excellence in Action finalist (Rookie Division)">2026 BIC FESTIVAL AWARDS 루키 부문 Excellence in Action 파이널리스트</div><span>2026.08</span></li>
           <li><div data-en="2026 NEOWIZ AWARDS, 1st place in Game Play">2026 NEOWIZ AWARDS Game Play 부문 1위</div><span>2026.11</span></li>
-        </ul>
-        <ul class="list">
-          <li><div data-en="Exhibited at GEEKS 2026, National Assembly Members’ Office Building, Seoul">GEEKS 2026 전시, 국회의원회관</div><span>2026.12</span></li>
-          <li><a href="https://ckchronicle.com/chronicle/project/indiedent/" target="_blank" rel="noopener noreferrer" data-en="Exhibited at Chungkang Game Chronicle 27, Neowiz Tower, Pangyo">청강 크로니클 27 전시, 판교 네오위즈타워</a><span>2026.11</span></li>
-          <li><div data-en="Exhibited at BIC Festival 2026, online and at BEXCO, Busan">BIC 2026 온라인·오프라인 전시, 부산 벡스코</div><span>2026.08</span></li>
-          <li><a href="https://comicw.net/free/8489" target="_blank" rel="noopener noreferrer" data-en="Exhibited at Summer Seoul Comic World 2026 game zone, KINTEX, Goyang">서머 서울 코믹월드 2026 게임 체험존 전시, 일산 킨텍스</a><span>2026.07</span></li>
+        </ul></div>
+        <div class="tab-panel" id="kama-shows" role="tabpanel" aria-labelledby="kama-shows-tab"><ul class="list">
           <li><div data-en="Exhibited at PlayX4 2026, B2B and B2C, KINTEX, Goyang">PlayX4 2026 B2B·B2C 전시, 일산 킨텍스</div><span>2026.05</span></li>
-        </ul>
+          <li><a href="https://comicw.net/free/8489" target="_blank" rel="noopener noreferrer" data-en="Exhibited at Summer Seoul Comic World 2026 game zone, KINTEX, Goyang">서머 서울 코믹월드 2026 게임 체험존 전시, 일산 킨텍스</a><span>2026.07</span></li>
+          <li><div data-en="Exhibited at BIC Festival 2026, online and at BEXCO, Busan">BIC 2026 온라인·오프라인 전시, 부산 벡스코</div><span>2026.08</span></li>
+          <li><a href="https://ckchronicle.com/chronicle/project/indiedent/" target="_blank" rel="noopener noreferrer" data-en="Exhibited at Chungkang Game Chronicle 27, Neowiz Tower, Pangyo">청강 크로니클 27 전시, 판교 네오위즈타워</a><span>2026.11</span></li>
+          <li><div data-en="Exhibited at GEEKS 2026, National Assembly Members’ Office Building, Seoul">GEEKS 2026 전시, 국회의원회관</div><span>2026.12</span></li>
+        </ul></div>
         <ul class="list">
           <li><a class="sv" href="https://store.onstove.com/ko/games/106679" target="_blank" rel="noopener noreferrer" data-en="STOVE page">STOVE 페이지</a></li>
           <li><a class="ig" href="https://www.instagram.com/project.kama/" target="_blank" rel="noopener noreferrer" aria-label="Instagram @project.kama">@project.kama</a></li>
@@ -657,6 +666,27 @@ document.querySelectorAll(".share-wrap").forEach(wrap => {
   });
 });
 }
+// 수상·전시 이력 탭 (인쇄와 PDF에서는 둘 다 보임)
+document.querySelectorAll('.tabs').forEach(bar=>{
+  const tabs=[...bar.querySelectorAll('[role="tab"]')];
+  const pick=tab=>tabs.forEach(t=>{
+    const on=t===tab;
+    t.setAttribute('aria-selected',String(on));
+    t.tabIndex=on?0:-1;
+    document.getElementById(t.getAttribute('aria-controls')).hidden=!on;
+  });
+  tabs.forEach((t,i)=>{
+    t.addEventListener('click',()=>pick(t));
+    t.addEventListener('keydown',e=>{
+      if(e.key!=='ArrowLeft'&&e.key!=='ArrowRight')return;
+      e.preventDefault();
+      const next=tabs[(i+(e.key==='ArrowRight'?1:-1)+tabs.length)%tabs.length];
+      pick(next);next.focus();
+    });
+  });
+  bar.hidden=false;
+  pick(tabs[0]);
+});
 // 그림을 누르면 유튜브로 가지 않고 그 자리에서 영상을 재생 (다른 재생 중인 영상은 자동 정지)
 document.querySelectorAll('.play').forEach(a=>a.addEventListener('click',e=>{
   if(e.ctrlKey||e.metaKey||e.shiftKey)return;
