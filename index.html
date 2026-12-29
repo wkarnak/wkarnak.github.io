@@ -31,7 +31,7 @@
       "@id": "https://wkarnak.github.io/#page",
       "url": "https://wkarnak.github.io/",
       "name": "김우영 사운드 포트폴리오",
-      "inLanguage": ["ko", "en"],
+      "inLanguage": ["ko", "en", "ja"],
       "mainEntity": { "@id": "https://wkarnak.github.io/#person" }
     },
     {
@@ -132,13 +132,17 @@
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;600&family=IBM+Plex+Sans+JP:wght@400;600&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#161616);--ink:light-dark(#161616,#f2f2f2);--soft:light-dark(#666,#aaa);--line:light-dark(#ddd,#383838);--soon-line:light-dark(transparent,#383838)}
 :root[data-theme="light"]{color-scheme:light;--bg:#fff;--ink:#161616;--soft:#666;--line:#ddd;--soon-line:transparent}
 :root[data-theme="dark"]{color-scheme:dark;--bg:#161616;--ink:#f2f2f2;--soft:#aaa;--line:#383838;--soon-line:#383838}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "IBM Plex Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:break-word}
+html[lang="ja"] body{font-family:"IBM Plex Sans JP","Hiragino Sans","Yu Gothic UI","Meiryo",sans-serif;word-break:normal}
+html[lang="ja"] .me h1{font-size:clamp(22px,6.8vw,36px);white-space:nowrap}
+html[lang="ja"] .me p{font-size:clamp(13px,3.7vw,16px)}
+html[lang="ja"] .tools li{grid-template-columns:112px minmax(0,1fr)}
 main{width:min(100% - 40px,700px);margin:auto;padding:48px 0}
 h1,h2,h3,p,ul{margin:0;padding:0}ul{list-style:none}
 h1{font-size:36px;line-height:1.2;letter-spacing:-.02em}
@@ -239,7 +243,7 @@ a{color:inherit;text-underline-offset:4px}a:focus-visible,button:focus-visible{o
 .games .pair{row-gap:8px}
 .games-note{margin-top:18px;font-size:15px}
 /* 폰: 너비 640px 이하 */
-@media(max-width:640px){section{grid-template-columns:minmax(0,1fr);margin-top:44px}.list li{gap:12px}.bar{flex-wrap:wrap;gap:6px 10px;font-size:14px}.site-url{font-size:13px}nav{gap:10px;margin-left:auto}.tools-nav{gap:8px;padding-left:10px}.theme-btn{width:24px}}
+@media(max-width:640px){section{grid-template-columns:minmax(0,1fr);margin-top:44px}.list li{gap:12px}.bar{flex-wrap:wrap;gap:6px 10px;font-size:14px}.site-url{font-size:13px}nav{flex-wrap:wrap;justify-content:flex-end;gap:4px 10px;margin-left:auto}.tools-nav{gap:8px;padding-left:10px}.theme-btn{width:24px}}
 /* 폰보다 넓은 화면: 641px 이상 */
 @media(min-width:641px){main{width:min(100% - 96px,860px);padding:72px 0}section{grid-template-columns:140px minmax(0,1fr)}}
 @media(min-width:641px) and (max-width:719px){.games-note{grid-column:2}}
@@ -313,9 +317,14 @@ main{width:min(100% - 72px,860px);padding:56px 0}
   .games [class]::before{margin-right:12px}
   .games .s2::before{width:24px;margin-right:4px}
   a,.copy{text-decoration:none}
-  /* 영문은 문장이 길어 2페이지에 맞추되 이미지가 잘리지 않도록 비율 유지 축소 */
+  /* 영문·일문은 문장이 길어 2페이지에 맞추되 이미지가 잘리지 않도록 비율 유지 축소 */
   html[lang="en"] body{font-size:7.6pt;line-height:1.35}
   html[lang="en"] .poster img{max-height:142px}
+  html[lang="ja"] body{font-size:7.7pt;line-height:1.36}
+  html[lang="ja"] .me h1{font-size:19pt}
+  html[lang="ja"] .me p{font-size:inherit}
+  html[lang="ja"] .poster img{max-height:144px}
+  html[lang="ja"] .tools li{grid-template-columns:76px minmax(0,1fr)}
   /* 인쇄 시 CSS mask가 검은 네모로 깨지는 현상 방지: SVG를 직접 background로 출력 */
   .sv::before,.ml::before,.ig::before,.yt::before,.gh::before,.x::before,.in::before,.st::before,.dc::before,.sw::before,.s2::before,.bn::before,.rg::before{width:13px;height:13px;margin-right:6px;vertical-align:-2px;-webkit-mask:none;mask:none;background:var(--logo) center/contain no-repeat;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
@@ -323,142 +332,142 @@ main{width:min(100% - 72px,860px);padding:56px 0}
 </head>
 <body>
 <main>
-  <!-- 상단 주소·언어·테마·공유 바: 주소 끝이 #en 이면 영어로 열립니다 -->
+  <!-- 상단 주소·언어·테마·공유 바: 주소 끝이 #en 이면 영어, #ja 이면 일본어로 열립니다 -->
   <div class="bar">
-    <button type="button" class="site-url copy" data-copy="https://wkarnak.github.io/" title="클릭하여 주소 복사" data-title-en="Click to copy URL">wkarnak.github.io</button>
-    <nav aria-label="언어 및 도구" data-aria-en="Language and tools"><a href="#ko" lang="ko">한국어</a><a href="#en" lang="en">English</a><div class="tools-nav"><button type="button" class="theme-btn" aria-label="다크 모드로 전환" title="다크 모드로 전환" aria-pressed="false"></button><div class="share-wrap"><button type="button" class="share" aria-haspopup="menu" aria-expanded="false" data-en="Share">공유</button><div class="share-menu" role="menu" hidden><button type="button" role="menuitem" class="share-link" data-en="Share link">링크 공유</button><button type="button" role="menuitem" class="share-pdf" data-en="Save as PDF">PDF 저장</button></div></div></div></nav>
+    <button type="button" class="site-url copy" data-copy="https://wkarnak.github.io/" title="클릭하여 주소 복사" data-title-en="Click to copy URL" data-title-ja="クリックしてURLをコピー">wkarnak.github.io</button>
+    <nav aria-label="언어 및 도구" data-aria-en="Language and tools" data-aria-ja="言語とツール"><a href="#ko" lang="ko">한국어</a><a href="#en" lang="en">English</a><a href="#ja" lang="ja">日本語</a><div class="tools-nav"><button type="button" class="theme-btn" aria-label="다크 모드로 전환" title="다크 모드로 전환" aria-pressed="false"></button><div class="share-wrap"><button type="button" class="share" aria-haspopup="menu" aria-expanded="false" data-en="Share" data-ja="共有">공유</button><div class="share-menu" role="menu" hidden><button type="button" role="menuitem" class="share-link" data-en="Share link" data-ja="リンクを共有">링크 공유</button><button type="button" role="menuitem" class="share-pdf" data-en="Save as PDF" data-ja="PDFで保存">PDF 저장</button></div></div></div></nav>
   </div>
   <header class="top">
   <div>
   <div class="me">
-  <img src="images/profile.png" alt="김우영 프로필" data-alt-en="Kim Wooyoung profile" width="172" height="172" decoding="async">
+  <img src="images/profile.png" alt="김우영 프로필" data-alt-en="Kim Wooyoung profile" data-alt-ja="キム・ウヨン プロフィール" width="172" height="172" decoding="async">
   <div>
-  <h1 data-en="Kim Wooyoung">김우영</h1>
-  <p data-en="Sound Designer, Composer&lt;br>Born 2003">사운드 디자이너, 작곡가<br>2003년생</p>
+  <h1 data-en="Kim Wooyoung" data-ja="キム・ウヨン">김우영</h1>
+  <p data-en="Sound Designer, Composer&lt;br>Born 2003" data-ja="サウンドデザイナー・作曲家&lt;br>2003年生まれ">사운드 디자이너, 작곡가<br>2003년생</p>
   </div>
   </div>
   <ul class="contact">
-    <li class="email"><a class="ml" href="mailto:karnak1024@icloud.com">karnak1024@icloud.com</a><button type="button" class="copy-btn" data-copy="karnak1024@icloud.com" aria-label="이메일 주소 복사" data-aria-en="Copy email address" title="복사" data-title-en="Copy"></button></li>
+    <li class="email"><a class="ml" href="mailto:karnak1024@icloud.com">karnak1024@icloud.com</a><button type="button" class="copy-btn" data-copy="karnak1024@icloud.com" aria-label="이메일 주소 복사" data-aria-en="Copy email address" data-aria-ja="メールアドレスをコピー" title="복사" data-title-en="Copy" data-title-ja="コピー"></button></li>
     <li><a class="ig" href="https://www.instagram.com/w.karnak" target="_blank" rel="noopener noreferrer" aria-label="Instagram @w.karnak">@w.karnak</a></li>
     <li><a class="yt" href="https://www.youtube.com/@w.karnak" target="_blank" rel="noopener noreferrer" aria-label="YouTube @w.karnak">@w.karnak</a></li>
     <li><a class="in" href="https://www.linkedin.com/in/wkarnak/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn Wooyoung Kim">Wooyoung Kim</a></li>
     <li><a class="gh" href="https://github.com/KimWooyoung1" target="_blank" rel="noopener noreferrer" aria-label="GitHub KimWooyoung1">KimWooyoung1</a></li>
-    <li><button type="button" class="dc copy" data-copy="karnak1204" title="클릭하여 복사" data-title-en="Click to copy"><span class="sr-only">Discord </span>karnak1204</button></li>
+    <li><button type="button" class="dc copy" data-copy="karnak1204" title="클릭하여 복사" data-title-en="Click to copy" data-title-ja="クリックしてコピー"><span class="sr-only">Discord </span>karnak1204</button></li>
   </ul>
   <span id="copy-status" class="sr-only" aria-live="polite"></span>
   </div>
   <ul class="tools">
-    <li><span data-en="Middleware">미들웨어</span>FMOD, Wwise</li>
+    <li><span data-en="Middleware" data-ja="ミドルウェア">미들웨어</span>FMOD, Wwise</li>
     <li><span>DAW</span>Cubase, Logic Pro, REAPER</li>
-    <li><span data-en="Notation">사보</span>Sibelius, Finale</li>
-    <li><span data-en="Engine">엔진</span>Unity</li>
+    <li><span data-en="Notation" data-ja="楽譜作成">사보</span>Sibelius, Finale</li>
+    <li><span data-en="Engine" data-ja="エンジン">엔진</span>Unity</li>
   </ul>
   </header>
 
   <section class="portfolio">
     <div class="sec-head">
-      <h2 data-en="Portfolio">포트폴리오</h2>
-      <div class="slider-ui" aria-label="포트폴리오 이동" data-aria-en="Portfolio navigation">
+      <h2 data-en="Portfolio" data-ja="ポートフォリオ">포트폴리오</h2>
+      <div class="slider-ui" aria-label="포트폴리오 이동" data-aria-en="Portfolio navigation" data-aria-ja="ポートフォリオ移動">
         <span class="slider-count" aria-live="polite">1 / 1</span>
-        <button type="button" class="slider-btn prev" aria-label="이전 항목" data-aria-en="Previous item">←</button>
-        <button type="button" class="slider-btn next" aria-label="다음 항목" data-aria-en="Next item">→</button>
+        <button type="button" class="slider-btn prev" aria-label="이전 항목" data-aria-en="Previous item" data-aria-ja="前の項目">←</button>
+        <button type="button" class="slider-btn next" aria-label="다음 항목" data-aria-en="Next item" data-aria-ja="次の項目">→</button>
       </div>
     </div>
-    <p class="soon"><span data-en="Coming soon">추후 추가 예정</span></p>
+    <p class="soon"><span data-en="Coming soon" data-ja="今後追加予定">추후 추가 예정</span></p>
     <!--
       포트폴리오 추가 방법: .slides 안의 <article class="slide empty"> (COMING SOON) 한 줄을
       아래 <article class="slide"> 블록으로 바꾸면 됩니다. (VIDEO_ID만 YouTube ID로 교체)
 
       <article class="slide">
-        <a class="play" href="https://www.youtube.com/watch?v=VIDEO_ID" target="_blank" rel="noopener noreferrer" data-video="VIDEO_ID" aria-label="제목 영상 재생" data-aria-en="Play Title video">
+        <a class="play" href="https://www.youtube.com/watch?v=VIDEO_ID" target="_blank" rel="noopener noreferrer" data-video="VIDEO_ID" aria-label="제목 영상 재생" data-aria-en="Play Title video" data-aria-ja="タイトル映像を再生">
           <img src="https://i.ytimg.com/vi/VIDEO_ID/hqdefault.jpg" width="480" height="360" alt="" loading="lazy" decoding="async">
         </a>
-        <h3 data-en="English Title">한국어 제목</h3>
-        <p data-en="Short English description (role, tools)">한 줄 설명 (역할, 사용 툴 등)</p>
+        <h3 data-en="English Title" data-ja="日本語タイトル">한국어 제목</h3>
+        <p data-en="Short English description (role, tools)" data-ja="短い日本語説明（担当・使用ツールなど）">한 줄 설명 (역할, 사용 툴 등)</p>
         <p><span>2026.12</span></p>
       </article>
     -->
-    <div class="slides" tabindex="0" role="region" aria-label="포트폴리오 목록" data-aria-en="Portfolio items">
-      <article class="slide empty"><div class="coming-soon" aria-hidden="true">COMING SOON</div><p class="sr-only" data-en="Coming soon">추후 추가 예정</p></article>
-      <article class="slide empty"><div class="coming-soon" aria-hidden="true">COMING SOON</div><p class="sr-only" data-en="Coming soon">추후 추가 예정</p></article>
-      <article class="slide empty"><div class="coming-soon" aria-hidden="true">COMING SOON</div><p class="sr-only" data-en="Coming soon">추후 추가 예정</p></article>
+    <div class="slides" tabindex="0" role="region" aria-label="포트폴리오 목록" data-aria-en="Portfolio items" data-aria-ja="ポートフォリオ一覧">
+      <article class="slide empty"><div class="coming-soon" aria-hidden="true">COMING SOON</div><p class="sr-only" data-en="Coming soon" data-ja="今後追加予定">추후 추가 예정</p></article>
+      <article class="slide empty"><div class="coming-soon" aria-hidden="true">COMING SOON</div><p class="sr-only" data-en="Coming soon" data-ja="今後追加予定">추후 추가 예정</p></article>
+      <article class="slide empty"><div class="coming-soon" aria-hidden="true">COMING SOON</div><p class="sr-only" data-en="Coming soon" data-ja="今後追加予定">추후 추가 예정</p></article>
     </div>
   </section>
 
   <section class="projects">
-    <h2 data-en="Projects">프로젝트</h2>
+    <h2 data-en="Projects" data-ja="プロジェクト">프로젝트</h2>
     <!-- half: 컴퓨터에서 왼쪽 반, 오른쪽 반 / last: 폰과 태블릿에서 맨 뒤로 -->
     <div class="pair">
       <div class="half">
       <article>
-        <a class="play" href="https://www.youtube.com/watch?v=IlJ2TaTM5f4" target="_blank" rel="noopener noreferrer" data-video="IlJ2TaTM5f4" data-video-title-ko="Project : KAMA 트레일러" data-video-title-en="Project : KAMA trailer" aria-label="Project : KAMA 트레일러 재생" data-aria-en="Play Project : KAMA trailer"><img src="images/kama.jpg" width="757" height="426" alt="" fetchpriority="high" decoding="async"></a>
+        <a class="play" href="https://www.youtube.com/watch?v=IlJ2TaTM5f4" target="_blank" rel="noopener noreferrer" data-video="IlJ2TaTM5f4" data-video-title-ko="Project : KAMA 트레일러" data-video-title-en="Project : KAMA trailer" data-video-title-ja="Project : KAMA トレーラー" aria-label="Project : KAMA 트레일러 재생" data-aria-en="Play Project : KAMA trailer" data-aria-ja="Project : KAMA トレーラーを再生"><img src="images/kama.jpg" width="757" height="426" alt="" fetchpriority="high" decoding="async"></a>
         <h3>Project : KAMA</h3>
-        <p data-en="3D quarter-view speed action: play a yokai agent and break through by chaining kills">요괴 요원이 되어 적을 연달아 베며 돌파하는 3D 쿼터뷰 스피드 액션</p>
-        <p data-en="Sound lead: sound effects, music and middleware integration (Unity, FMOD)">효과음, 배경음악, 미들웨어 적용 등 사운드 총괄 (Unity, FMOD)</p>
-        <p><span data-en="Team INDIEDENT, graduation project at Chungkang College of Cultural Industries&lt;br>Joined 2025.12, developed 2026.03 - 2026.12&lt;br>STOVE demo in preparation">팀 인디던트, 청강문화산업대학교 졸업작품<br>2025.12 합류, 2026.03 - 2026.12 개발<br>STOVE 데모 업로드 준비 중</span></p>
-        <h4 data-en="Awards">수상 이력</h4>
+        <p data-en="3D quarter-view speed action: play a yokai agent and break through by chaining kills" data-ja="妖怪エージェントとなり、敵を連続で斬り伏せながら突き進む3Dクォータービュー・スピードアクション">요괴 요원이 되어 적을 연달아 베며 돌파하는 3D 쿼터뷰 스피드 액션</p>
+        <p data-en="Sound lead: sound effects, music and middleware integration (Unity, FMOD)" data-ja="効果音・BGM・ミドルウェア実装などサウンド全般を統括（Unity、FMOD）">효과음, 배경음악, 미들웨어 적용 등 사운드 총괄 (Unity, FMOD)</p>
+        <p><span data-en="Team INDIEDENT, graduation project at Chungkang College of Cultural Industries&lt;br>Joined 2025.12, developed 2026.03 - 2026.12&lt;br>STOVE demo in preparation" data-ja="Team INDIEDENT、青江文化産業大学 卒業制作&lt;br>2025.12 合流、2026.03 - 2026.12 開発&lt;br>STOVEデモ公開準備中">팀 인디던트, 청강문화산업대학교 졸업작품<br>2025.12 합류, 2026.03 - 2026.12 개발<br>STOVE 데모 업로드 준비 중</span></p>
+        <h4 data-en="Awards" data-ja="受賞歴">수상 이력</h4>
         <ul class="list">
-          <li><div data-en="2026 BIC Festival Awards, Excellence in Action finalist (Rookie Division)">2026 BIC FESTIVAL AWARDS 루키 부문 Excellence in Action 파이널리스트</div><span>2026.08</span></li>
-          <li><div data-en="2026 NEOWIZ AWARDS, 1st place in Game Play">2026 NEOWIZ AWARDS Game Play 부문 1위</div><span>2026.11</span></li>
+          <li><div data-en="2026 BIC Festival Awards, Excellence in Action finalist (Rookie Division)" data-ja="2026 BIC Festival Awards ルーキー部門 Excellence in Action ファイナリスト">2026 BIC FESTIVAL AWARDS 루키 부문 Excellence in Action 파이널리스트</div><span>2026.08</span></li>
+          <li><div data-en="2026 NEOWIZ AWARDS, 1st place in Game Play" data-ja="2026 NEOWIZ AWARDS Game Play部門 1位">2026 NEOWIZ AWARDS Game Play 부문 1위</div><span>2026.11</span></li>
         </ul>
-        <h4 data-en="Exhibitions">전시 이력</h4>
+        <h4 data-en="Exhibitions" data-ja="出展歴">전시 이력</h4>
         <ul class="list">
-          <li><div data-en="Exhibited at PlayX4 2026, B2B and B2C, KINTEX, Goyang">PlayX4 2026 B2B·B2C 전시, 일산 킨텍스</div><span>2026.05</span></li>
-          <li><a href="https://comicw.net/free/8489" target="_blank" rel="noopener noreferrer" data-en="Exhibited at Summer Seoul Comic World 2026 game zone, KINTEX, Goyang">서머 서울 코믹월드 2026 게임 체험존 전시, 일산 킨텍스</a><span>2026.07</span></li>
-          <li><div data-en="Exhibited at BIC Festival 2026, online and at BEXCO, Busan">BIC 2026 온라인·오프라인 전시, 부산 벡스코</div><span>2026.08</span></li>
-          <li><a href="https://ckchronicle.com/chronicle/project/indiedent/" target="_blank" rel="noopener noreferrer" data-en="Exhibited at Chungkang Game Chronicle 27, Neowiz Tower, Pangyo">청강 크로니클 27 전시, 판교 네오위즈타워</a><span>2026.11</span></li>
-          <li><div data-en="Exhibited at GEEKS 2026, National Assembly Members’ Office Building, Seoul">GEEKS 2026 전시, 국회의원회관</div><span>2026.12</span></li>
+          <li><div data-en="Exhibited at PlayX4 2026, B2B and B2C, KINTEX, Goyang" data-ja="PlayX4 2026 B2B・B2C出展（高陽・KINTEX）">PlayX4 2026 B2B·B2C 전시, 일산 킨텍스</div><span>2026.05</span></li>
+          <li><a href="https://comicw.net/free/8489" target="_blank" rel="noopener noreferrer" data-en="Exhibited at Summer Seoul Comic World 2026 game zone, KINTEX, Goyang" data-ja="サマーソウルコミックワールド2026 ゲーム体験ゾーン出展（高陽・KINTEX）">서머 서울 코믹월드 2026 게임 체험존 전시, 일산 킨텍스</a><span>2026.07</span></li>
+          <li><div data-en="Exhibited at BIC Festival 2026, online and at BEXCO, Busan" data-ja="BIC Festival 2026 オンライン・オフライン出展（釜山・BEXCO）">BIC 2026 온라인·오프라인 전시, 부산 벡스코</div><span>2026.08</span></li>
+          <li><a href="https://ckchronicle.com/chronicle/project/indiedent/" target="_blank" rel="noopener noreferrer" data-en="Exhibited at Chungkang Game Chronicle 27, Neowiz Tower, Pangyo" data-ja="青江クロニクル27 出展（板橋・NEOWIZタワー）">청강 크로니클 27 전시, 판교 네오위즈타워</a><span>2026.11</span></li>
+          <li><div data-en="Exhibited at GEEKS 2026, National Assembly Members’ Office Building, Seoul" data-ja="GEEKS 2026 出展（ソウル・国会議員会館）">GEEKS 2026 전시, 국회의원회관</div><span>2026.12</span></li>
         </ul>
         <ul class="list">
-          <li><a class="sv" href="https://store.onstove.com/ko/games/106679" target="_blank" rel="noopener noreferrer" data-en="STOVE page">STOVE 페이지</a></li>
+          <li><a class="sv" href="https://store.onstove.com/ko/games/106679" target="_blank" rel="noopener noreferrer" data-en="STOVE page" data-ja="STOVEページ">STOVE 페이지</a></li>
           <li><a class="yt" href="https://www.youtube.com/@ProjectKAMAIndiedent" target="_blank" rel="noopener noreferrer" aria-label="YouTube @ProjectKAMAIndiedent">@ProjectKAMAIndiedent</a></li>
           <li><a class="ig" href="https://www.instagram.com/project.kama/" target="_blank" rel="noopener noreferrer" aria-label="Instagram @project.kama">@project.kama</a></li>
           <li><a class="x" href="https://x.com/project_KAMA_" target="_blank" rel="noopener noreferrer" aria-label="X @project_KAMA_">@project_KAMA_</a></li>
         </ul>
       </article>
       <article class="last poster">
-        <img src="images/daejeon-festival.jpg" width="900" height="1294" alt="제33회 대전현대음악제 포스터" data-alt-en="33rd Contemporary Music Festival in Daejeon poster" decoding="async">
+        <img src="images/daejeon-festival.jpg" width="900" height="1294" alt="제33회 대전현대음악제 포스터" data-alt-en="33rd Contemporary Music Festival in Daejeon poster" data-alt-ja="第33回 大田現代音楽祭 ポスター" decoding="async">
         <div>
-        <h3 data-en="33rd Contemporary Music Festival in Daejeon">제33회 대전현대음악제</h3>
-        <p data-en="‘Order and Chaos’ (violin, piano)">‘질서와 혼돈’ (바이올린, 피아노)</p>
-        <p data-en="Presented at Young Composers’ Night">청년 작곡가의 밤 작품 발표</p>
-        <p><span data-en="Hosted by Hanguk Akhoe, supported by Daejeon Culture and Arts Foundation&lt;br>Ensemble Hall, Daejeon Arts Center, 2025.04">한국악회 주최, 대전문화재단 후원<br>대전예술의전당 앙상블홀, 2025.04</span></p>
+        <h3 data-en="33rd Contemporary Music Festival in Daejeon" data-ja="第33回 大田現代音楽祭">제33회 대전현대음악제</h3>
+        <p data-en="‘Order and Chaos’ (violin, piano)" data-ja="『秩序と混沌』（ヴァイオリン、ピアノ）">‘질서와 혼돈’ (바이올린, 피아노)</p>
+        <p data-en="Presented at Young Composers’ Night" data-ja="青年作曲家の夕べ 作品発表">청년 작곡가의 밤 작품 발표</p>
+        <p><span data-en="Hosted by Hanguk Akhoe, supported by Daejeon Culture and Arts Foundation&lt;br>Ensemble Hall, Daejeon Arts Center, 2025.04" data-ja="韓国楽会主催、大田文化財団後援&lt;br>大田芸術の殿堂 アンサンブルホール、2025.04">한국악회 주최, 대전문화재단 후원<br>대전예술의전당 앙상블홀, 2025.04</span></p>
         </div>
       </article>
       </div>
       <div class="half">
       <article>
-        <img src="images/dicing-sword.jpg?3" width="1168" height="657" alt="다이싱 소드 대표 이미지" data-alt-en="Dicing Sword key art" decoding="async">
-        <h3 data-en="Dicing Sword">다이싱 소드</h3>
-        <p data-en="Roguelike action where dice combinations change your skills">주사위 조합에 따라 스킬이 바뀌는 로그라이크 액션</p>
-        <p data-en="Sound effects (Unity, FMOD)">효과음 (Unity, FMOD)</p>
-        <p><span data-en="Team Tessera&lt;br>2026.01 - present, joined mid-development">팀 Tessera<br>2026.01 - 진행 중, 개발 중이던 팀에 합류</span></p>
-        <h4 data-en="Exhibitions">전시 이력</h4>
+        <img src="images/dicing-sword.jpg?3" width="1168" height="657" alt="다이싱 소드 대표 이미지" data-alt-en="Dicing Sword key art" data-alt-ja="ダイシング・ソード キービジュアル" decoding="async">
+        <h3 data-en="Dicing Sword" data-ja="ダイシング・ソード">다이싱 소드</h3>
+        <p data-en="Roguelike action where dice combinations change your skills" data-ja="サイコロの組み合わせでスキルが変化するローグライクアクション">주사위 조합에 따라 스킬이 바뀌는 로그라이크 액션</p>
+        <p data-en="Sound effects (Unity, FMOD)" data-ja="効果音担当（Unity、FMOD）">효과음 (Unity, FMOD)</p>
+        <p><span data-en="Team Tessera&lt;br>2026.01 - present, joined mid-development" data-ja="Team Tessera&lt;br>2026.01 - 進行中（開発途中のチームに合流）">팀 Tessera<br>2026.01 - 진행 중, 개발 중이던 팀에 합류</span></p>
+        <h4 data-en="Exhibitions" data-ja="出展歴">전시 이력</h4>
         <ul class="list">
-          <li><div data-en="Exhibited at BeaverRocks 2025, online (prior to joining)">비버롹스 2025 온라인 전시 (합류 전)</div><span>2025.12</span></li>
+          <li><div data-en="Exhibited at BeaverRocks 2025, online (prior to joining)" data-ja="BeaverRocks 2025 オンライン出展（合流前）">비버롹스 2025 온라인 전시 (합류 전)</div><span>2025.12</span></li>
         </ul>
         <ul class="list">
-          <li><a class="sv" href="https://store.onstove.com/ko/games/103017" target="_blank" rel="noopener noreferrer" data-en="Play on STOVE">STOVE에서 플레이</a></li>
+          <li><a class="sv" href="https://store.onstove.com/ko/games/103017" target="_blank" rel="noopener noreferrer" data-en="Play on STOVE" data-ja="STOVEでプレイ">STOVE에서 플레이</a></li>
         </ul>
       </article>
       <article>
         <div class="coming-soon" aria-hidden="true">COMING SOON</div>
-        <h3 data-en="New project (undisclosed)">신규 프로젝트 (비공개)</h3>
-        <p data-en="Sound">사운드</p>
-        <p><span data-en="Joined 2026.12, development planned">2026.12 합류, 개발 예정</span></p>
+        <h3 data-en="New project (undisclosed)" data-ja="新規プロジェクト（非公開）">신규 프로젝트 (비공개)</h3>
+        <p data-en="Sound" data-ja="サウンド">사운드</p>
+        <p><span data-en="Joined 2026.12, development planned" data-ja="2026.12 合流、開発予定">2026.12 합류, 개발 예정</span></p>
       </article>
       <article>
-        <a class="play" href="https://www.youtube.com/watch?v=R8cKVJyTI4k" target="_blank" rel="noopener noreferrer" data-video="R8cKVJyTI4k" data-video-title-ko="숫돌전사 트레일러" data-video-title-en="Whetstone Warrior trailer" aria-label="숫돌전사 트레일러 재생" data-aria-en="Play Whetstone Warrior trailer"><img src="images/whetstone-warrior.jpg" width="757" height="426" alt="" decoding="async"></a>
-        <h3 data-en="Whetstone Warrior">숫돌전사</h3>
-        <p data-en="2D running action: fight giant monsters with a bladeless greatsword">날 없는 대검으로 괴수와 싸우는 2D 러닝 액션</p>
-        <p data-en="All sound effects and music (Unity)">효과음, 배경음악 총괄 (Unity)</p>
-        <p><span data-en="Team Garamandeun Game, semester project at Chungkang College of Cultural Industries&lt;br>Joined 2025.10, developed 2025.09 - 2025.12&lt;br>Released on STOVE 2026.01">팀 갈아만든게임, 청강문화산업대학교 학기작<br>2025.10 합류, 2025.09 - 2025.12 개발<br>STOVE 출시 2026.01</span></p>
-        <h4 data-en="Exhibitions">전시 이력</h4>
+        <a class="play" href="https://www.youtube.com/watch?v=R8cKVJyTI4k" target="_blank" rel="noopener noreferrer" data-video="R8cKVJyTI4k" data-video-title-ko="숫돌전사 트레일러" data-video-title-en="Whetstone Warrior trailer" data-video-title-ja="砥石戦士 トレーラー" aria-label="숫돌전사 트레일러 재생" data-aria-en="Play Whetstone Warrior trailer" data-aria-ja="砥石戦士 トレーラーを再生"><img src="images/whetstone-warrior.jpg" width="757" height="426" alt="" decoding="async"></a>
+        <h3 data-en="Whetstone Warrior" data-ja="砥石戦士">숫돌전사</h3>
+        <p data-en="2D running action: fight giant monsters with a bladeless greatsword" data-ja="刃のない大剣で怪獣と戦う2Dランニングアクション">날 없는 대검으로 괴수와 싸우는 2D 러닝 액션</p>
+        <p data-en="All sound effects and music (Unity)" data-ja="効果音・BGM統括（Unity）">효과음, 배경음악 총괄 (Unity)</p>
+        <p><span data-en="Team Garamandeun Game, semester project at Chungkang College of Cultural Industries&lt;br>Joined 2025.10, developed 2025.09 - 2025.12&lt;br>Released on STOVE 2026.01" data-ja="チーム ガラマンドゥンゲーム、青江文化産業大学 学期制作&lt;br>2025.10 合流、2025.09 - 2025.12 開発&lt;br>STOVE配信 2026.01">팀 갈아만든게임, 청강문화산업대학교 학기작<br>2025.10 합류, 2025.09 - 2025.12 개발<br>STOVE 출시 2026.01</span></p>
+        <h4 data-en="Exhibitions" data-ja="出展歴">전시 이력</h4>
         <ul class="list">
-          <li><div data-en="Exhibited at Chungkang Game Chronicle 26 (selected as one of the top 4 among all semester projects), Neowiz Tower, Pangyo">청강 크로니클 26 전시 (학기작 전체 중 상위 4팀 선정), 판교 네오위즈타워</div><span>2025.11</span></li>
+          <li><div data-en="Exhibited at Chungkang Game Chronicle 26 (selected as one of the top 4 among all semester projects), Neowiz Tower, Pangyo" data-ja="青江クロニクル26 出展（学期制作全体の上位4チームに選出、板橋・NEOWIZタワー）">청강 크로니클 26 전시 (학기작 전체 중 상위 4팀 선정), 판교 네오위즈타워</div><span>2025.11</span></li>
         </ul>
         <ul class="list">
-          <li><a class="sv" href="https://store.onstove.com/ko/games/103844" target="_blank" rel="noopener noreferrer" data-en="Play on STOVE">STOVE에서 플레이</a></li>
+          <li><a class="sv" href="https://store.onstove.com/ko/games/103844" target="_blank" rel="noopener noreferrer" data-en="Play on STOVE" data-ja="STOVEでプレイ">STOVE에서 플레이</a></li>
         </ul>
       </article>
       </div>
@@ -468,7 +477,7 @@ main{width:min(100% - 72px,860px);padding:56px 0}
   <div class="pair">
     <div class="half">
   <section>
-    <h2 data-en="Certifications">자격증</h2>
+    <h2 data-en="Certifications" data-ja="資格">자격증</h2>
     <ul class="list">
       <li><div>FMOD Skill Tree Essentials Certificate, Tier 1</div><span>2026.07</span></li>
       <li><div>Wwise Fundamentals Certificate of Achievement</div><span>2026.06</span></li>
@@ -476,34 +485,34 @@ main{width:min(100% - 72px,860px);padding:56px 0}
   </section>
 
   <section>
-    <h2 data-en="Training">교육</h2>
+    <h2 data-en="Training" data-ja="研修・修了">교육</h2>
     <ul class="list">
-      <li><div data-en="Gwangju Music Creation Studio, Sound Production (Beginner), completed">광주음악창작소 전문인력양성 프로그램 1차, 사운드 프로덕션(초급) 수료</div><span>2026.07</span></li>
-      <li><div data-en="Asia Culture Center (ACC) Professional Training, Sound Engineer, completed">ACC전문인 교육, 직군탐색 사운드엔지니어 수료</div><span>2025.11</span></li>
-      <li><div data-en="ARKO Stage Arts Academy, Introduction to Sound Crew, completed">아르코 무대예술아카데미, 음향크루 입문 수료</div><span>2025.07</span></li>
-      <li><div data-en="Asia Culture Center (ACC) Professional Training, Sound Designer, completed">ACC전문인 교육, 직군탐색 사운드디자이너 수료</div><span>2025.05</span></li>
-      <li><div data-en="19th Jecheon International Music &amp; Film Academy (JIMFA), completed">제천국제음악영화제 제천영화음악아카데미 19기 수료</div><span>2024.09</span></li>
-      <li><div data-en="Logic Pro Certified Training 201 (MFK), completed">Logic Pro 공인교육(MFK) 201과정 수료</div><span>2024.03</span></li>
+      <li><div data-en="Gwangju Music Creation Studio, Sound Production (Beginner), completed" data-ja="光州音楽創作所 専門人材養成プログラム1期 サウンドプロダクション（初級）修了">광주음악창작소 전문인력양성 프로그램 1차, 사운드 프로덕션(초급) 수료</div><span>2026.07</span></li>
+      <li><div data-en="Asia Culture Center (ACC) Professional Training, Sound Engineer, completed" data-ja="ACC専門人材教育 職種探索 サウンドエンジニア 修了">ACC전문인 교육, 직군탐색 사운드엔지니어 수료</div><span>2025.11</span></li>
+      <li><div data-en="ARKO Stage Arts Academy, Introduction to Sound Crew, completed" data-ja="ARKO舞台芸術アカデミー 音響クルー入門 修了">아르코 무대예술아카데미, 음향크루 입문 수료</div><span>2025.07</span></li>
+      <li><div data-en="Asia Culture Center (ACC) Professional Training, Sound Designer, completed" data-ja="ACC専門人材教育 職種探索 サウンドデザイナー 修了">ACC전문인 교육, 직군탐색 사운드디자이너 수료</div><span>2025.05</span></li>
+      <li><div data-en="19th Jecheon International Music &amp; Film Academy (JIMFA), completed" data-ja="第19回 堤川国際音楽映画祭 映画音楽アカデミー（JIMFA）修了">제천국제음악영화제 제천영화음악아카데미 19기 수료</div><span>2024.09</span></li>
+      <li><div data-en="Logic Pro Certified Training 201 (MFK), completed" data-ja="Logic Pro 公式トレーニング201（MFK）修了">Logic Pro 공인교육(MFK) 201과정 수료</div><span>2024.03</span></li>
     </ul>
   </section>
     </div>
     <div class="half">
   <section>
-    <h2 data-en="Education and Scholarships">학력 및 장학금</h2>
+    <h2 data-en="Education and Scholarships" data-ja="学歴・奨学金">학력 및 장학금</h2>
     <ul class="list">
-      <li><div data-en="Chonnam National University, College of Arts, Department of Music, Composition (on leave)">전남대학교 예술대학 음악학과 작곡전공, 휴학 중</div><span data-en="2022 - present">2022 - 현재</span></li>
-      <li><div data-en="Jeonnam provincial scholarship for outstanding talent, composition">전남인재평생교육진흥원 새천년 으뜸인재 장학생, 작곡</div><span data-en="2022 - present">2022 - 현재</span></li>
-      <li><div data-en="Jeonnam Star 200 Scholarship, piano">전남인재육성재단 전남스타200인 장학생, 피아노</div><span>2019 - 2021</span></li>
-      <li><div data-en="Jeonnam Arts High School, Composition, graduated">전남예술고등학교 음악과 작곡전공 졸업</div><span>2019 - 2021</span></li>
+      <li><div data-en="Chonnam National University, College of Arts, Department of Music, Composition (on leave)" data-ja="全南大学校 芸術大学 音楽学科 作曲専攻（休学中）">전남대학교 예술대학 음악학과 작곡전공, 휴학 중</div><span data-en="2022 - present" data-ja="2022 - 現在">2022 - 현재</span></li>
+      <li><div data-en="Jeonnam provincial scholarship for outstanding talent, composition" data-ja="全南人材生涯教育振興院 新千年優秀人材奨学生（作曲）">전남인재평생교육진흥원 새천년 으뜸인재 장학생, 작곡</div><span data-en="2022 - present" data-ja="2022 - 現在">2022 - 현재</span></li>
+      <li><div data-en="Jeonnam Star 200 Scholarship, piano" data-ja="全南人材育成財団 全南スター200奨学生（ピアノ）">전남인재육성재단 전남스타200인 장학생, 피아노</div><span>2019 - 2021</span></li>
+      <li><div data-en="Jeonnam Arts High School, Composition, graduated" data-ja="全南芸術高等学校 音楽科 作曲専攻 卒業">전남예술고등학교 음악과 작곡전공 졸업</div><span>2019 - 2021</span></li>
     </ul>
   </section>
 
   <section>
-    <h2 data-en="Other Experience">기타 경력</h2>
+    <h2 data-en="Other Experience" data-ja="その他の経歴">기타 경력</h2>
     <ul class="list">
-      <li><div data-en="Certified emerging artist, Korea">신진예술인 예술활동증명</div><span>2025 - 2027</span></li>
-      <li><div data-en="Conductor &amp; President (2024), Soriteo Orchestra (university-wide student club), Chonnam National University">전남대학교 중앙동아리 소리터관현악단 지휘자 · 회장 (2024)</div><span>2023 - 2025</span></li>
-      <li><div data-en="Student Council President, College of Arts, Chonnam National University">전남대학교 예술대학 학생회장</div><span>2024</span></li>
+      <li><div data-en="Certified emerging artist, Korea" data-ja="新進芸術家 芸術活動証明（韓国芸術人福祉財団）">신진예술인 예술활동증명</div><span>2025 - 2027</span></li>
+      <li><div data-en="Conductor &amp; President (2024), Soriteo Orchestra (university-wide student club), Chonnam National University" data-ja="全南大学校 中央サークル ソリト管弦楽団 指揮者・代表（2024）">전남대학교 중앙동아리 소리터관현악단 지휘자 · 회장 (2024)</div><span>2023 - 2025</span></li>
+      <li><div data-en="Student Council President, College of Arts, Chonnam National University" data-ja="全南大学校 芸術大学 学生会長">전남대학교 예술대학 학생회장</div><span>2024</span></li>
     </ul>
   </section>
     </div>
@@ -511,36 +520,36 @@ main{width:min(100% - 72px,860px);padding:56px 0}
 
   <!-- 플레이 시간 (2026.12): 스팀, 닌텐도 스위치, 오버워치 커리어 프로필 기준. 롤은 wol.gg 추정치. GTA V는 레거시와 인핸스드를 합친 시간 -->
   <section class="games">
-    <h2 data-en="Games Played">플레이한 게임</h2>
+    <h2 data-en="Games Played" data-ja="プレイしたゲーム">플레이한 게임</h2>
     <div class="pair">
       <ul class="list">
-        <li><div class="rg" title="Riot Games" data-en="League of Legends (Morgana, 1.22M mastery)">리그 오브 레전드 (모르가나 숙련도 122만)</div><span data-en="approx. 2,100 h">약 2,100시간</span></li>
-        <li><div class="bn" title="Battle.net" data-en="Overwatch (Reinhardt one-trick, peak rank Master in Overwatch 1)">오버워치 (라인하르트 원챔, 오버워치 1 최고 티어 마스터)</div><span data-en="1,250 h">1,250시간</span></li>
-        <li><div class="st" title="Steam" data-en="Grand Theft Auto V (100% achievements)">Grand Theft Auto V (도전 과제 100%)</div><span data-en="1,193 h">1,193시간</span></li>
-        <li><div class="sw" title="Nintendo Switch, Nintendo Switch 2" data-en="Animal Crossing: New Horizons (Switch 1, 2)">모여봐요 동물의 숲 (스위치 1, 2)</div><span data-en="165 h">165시간</span></li>
-        <li><div class="st" title="Steam">PUBG: BATTLEGROUNDS</div><span data-en="88 h">88시간</span></li>
-        <li><div class="s2" title="Nintendo Switch 2" data-en="Persona 3 Reload">페르소나3 리로드</div><span data-en="75 h">75시간</span></li>
-        <li><div class="st" title="Steam">Fall Guys</div><span data-en="59 h">59시간</span></li>
-        <li><div class="st" title="Steam">Propnight</div><span data-en="57 h">57시간</span></li>
+        <li><div class="rg" title="Riot Games" data-en="League of Legends (Morgana, 1.22M mastery)" data-ja="リーグ・オブ・レジェンド（モルガナ熟練度122万）">리그 오브 레전드 (모르가나 숙련도 122만)</div><span data-en="approx. 2,100 h" data-ja="約2,100時間">약 2,100시간</span></li>
+        <li><div class="bn" title="Battle.net" data-en="Overwatch (Reinhardt one-trick, peak rank Master in Overwatch 1)" data-ja="オーバーウォッチ（ラインハルト専、OW1最高ランク マスター）">오버워치 (라인하르트 원챔, 오버워치 1 최고 티어 마스터)</div><span data-en="1,250 h" data-ja="1,250時間">1,250시간</span></li>
+        <li><div class="st" title="Steam" data-en="Grand Theft Auto V (100% achievements)" data-ja="Grand Theft Auto V（実績100%）">Grand Theft Auto V (도전 과제 100%)</div><span data-en="1,193 h" data-ja="1,193時間">1,193시간</span></li>
+        <li><div class="sw" title="Nintendo Switch, Nintendo Switch 2" data-en="Animal Crossing: New Horizons (Switch 1, 2)" data-ja="あつまれ どうぶつの森（Switch 1・2）">모여봐요 동물의 숲 (스위치 1, 2)</div><span data-en="165 h" data-ja="165時間">165시간</span></li>
+        <li><div class="st" title="Steam">PUBG: BATTLEGROUNDS</div><span data-en="88 h" data-ja="88時間">88시간</span></li>
+        <li><div class="s2" title="Nintendo Switch 2" data-en="Persona 3 Reload" data-ja="ペルソナ3 リロード">페르소나3 리로드</div><span data-en="75 h" data-ja="75時間">75시간</span></li>
+        <li><div class="st" title="Steam">Fall Guys</div><span data-en="59 h" data-ja="59時間">59시간</span></li>
+        <li><div class="st" title="Steam">Propnight</div><span data-en="57 h" data-ja="57時間">57시간</span></li>
       </ul>
       <ul class="list">
-        <li><div class="sw" title="Nintendo Switch" data-en="Pokémon Violet">포켓몬스터 바이올렛</div><span data-en="55 h">55시간</span></li>
-        <li><div class="st" title="Steam">Besiege</div><span data-en="46 h">46시간</span></li>
-        <li><div class="st" title="Steam">Fallout 4</div><span data-en="29 h">29시간</span></li>
-        <li><div class="s2" title="Nintendo Switch 2">Pokémon LEGENDS Z-A</div><span data-en="27 h">27시간</span></li>
-        <li><div class="sw" title="Nintendo Switch">Pokémon Champions</div><span data-en="22 h">22시간</span></li>
-        <li><div class="sw" title="Nintendo Switch">TETRIS 99</div><span data-en="21 h">21시간</span></li>
-        <li><div class="st" title="Steam" data-en="Marvel Rivals">마블 라이벌즈</div><span data-en="19 h">19시간</span></li>
+        <li><div class="sw" title="Nintendo Switch" data-en="Pokémon Violet" data-ja="ポケットモンスター バイオレット">포켓몬스터 바이올렛</div><span data-en="55 h" data-ja="55時間">55시간</span></li>
+        <li><div class="st" title="Steam">Besiege</div><span data-en="46 h" data-ja="46時間">46시간</span></li>
+        <li><div class="st" title="Steam">Fallout 4</div><span data-en="29 h" data-ja="29時間">29시간</span></li>
+        <li><div class="s2" title="Nintendo Switch 2">Pokémon LEGENDS Z-A</div><span data-en="27 h" data-ja="27時間">27시간</span></li>
+        <li><div class="sw" title="Nintendo Switch">Pokémon Champions</div><span data-en="22 h" data-ja="22時間">22시간</span></li>
+        <li><div class="sw" title="Nintendo Switch">TETRIS 99</div><span data-en="21 h" data-ja="21時間">21시간</span></li>
+        <li><div class="st" title="Steam" data-en="Marvel Rivals" data-ja="マーベル・ライバルズ">마블 라이벌즈</div><span data-en="19 h" data-ja="19時間">19시간</span></li>
         <li><a class="st" href="https://steamcommunity.com/profiles/76561198303738500" target="_blank" rel="noopener noreferrer" aria-label="Steam KimWooyoung">KimWooyoung</a></li>
       </ul>
     </div>
-    <p class="games-note"><span data-en="Always up for a game outside of work—feel free to reach out.">업무 외에 같이 게임하실 분도 편하게 연락 주세요.</span></p>
+    <p class="games-note"><span data-en="Always up for a game outside of work—feel free to reach out." data-ja="お仕事以外でも一緒にゲームできる方、お気軽にご連絡ください。">업무 외에 같이 게임하실 분도 편하게 연락 주세요.</span></p>
   </section>
 </main>
 <script>
-// 각 줄의 data-en 에 영어 문구가 들어 있습니다. 내용을 고칠 때 둘 다 고치면 됩니다.
+// 각 줄의 data-en / data-ja 에 영어·일본어 문구가 들어 있습니다. 내용을 고칠 때 함께 고치면 됩니다.
 {
-const titles = { ko: document.title, en: "Kim Wooyoung Sound Portfolio" };
+const titles = { ko: document.title, en: "Kim Wooyoung Sound Portfolio", ja: "キム・ウヨン サウンドポートフォリオ" };
 const items = [...document.querySelectorAll("[data-en]")];
 items.forEach(e => e.dataset.ko = e.innerHTML);
 const alts = [...document.querySelectorAll("[data-alt-en]")];
@@ -549,8 +558,9 @@ const arias = [...document.querySelectorAll("[data-aria-en]")];
 arias.forEach(e => e.dataset.ariaKo = e.getAttribute("aria-label"));
 document.querySelectorAll("[data-title-en]").forEach(e => e.dataset.titleKo = e.title);
 const navLinks = [...document.querySelectorAll("nav a")];
-const autoLang = (navigator.language || "ko").toLowerCase().startsWith("ko") ? "ko" : "en";
-const getLang = () => location.hash === "#en" ? "en" : location.hash === "#ko" ? "ko" : autoLang;
+const navLang = (navigator.language || "ko").toLowerCase();
+const autoLang = navLang.startsWith("ko") ? "ko" : navLang.startsWith("ja") ? "ja" : "en";
+const getLang = () => location.hash === "#en" ? "en" : location.hash === "#ja" ? "ja" : location.hash === "#ko" ? "ko" : autoLang;
 let current = "ko";
 const show = () => {
   const lang = getLang();
@@ -558,11 +568,11 @@ const show = () => {
   document.title = titles[lang];
   navLinks.forEach(a => a.lang === lang ? a.setAttribute("aria-current","true") : a.removeAttribute("aria-current"));
   if (lang !== current) {
-    const key = lang === "en" ? "En" : "Ko";
-    items.forEach(e => e.innerHTML = e.dataset[lang]);
-    alts.forEach(e => e.alt = e.dataset["alt" + key]);
-    arias.forEach(e => e.setAttribute("aria-label", e.dataset["aria" + key]));
-    document.querySelectorAll("[data-title-en]").forEach(e => e.title = e.dataset["title" + key]);
+    const key = lang[0].toUpperCase() + lang.slice(1);
+    items.forEach(e => e.innerHTML = e.dataset[lang] ?? e.dataset.ko);
+    alts.forEach(e => e.alt = e.dataset["alt" + key] ?? e.dataset.altKo);
+    arias.forEach(e => e.setAttribute("aria-label", e.dataset["aria" + key] ?? e.dataset.ariaKo));
+    document.querySelectorAll("[data-title-en]").forEach(e => e.title = e.dataset["title" + key] ?? e.dataset.titleKo);
     current = lang;
   }
 };
@@ -576,16 +586,18 @@ const btn = document.querySelector(".theme-btn");
 const mq = matchMedia("(prefers-color-scheme: dark)");
 const metas = [...document.querySelectorAll('meta[name="theme-color"]')];
 const isDark = () => root.dataset.theme ? root.dataset.theme === "dark" : mq.matches;
+const themeLabels = {
+  light: { ko: "라이트 모드로 전환", en: "Switch to light mode", ja: "ライトモードに切り替え" },
+  dark: { ko: "다크 모드로 전환", en: "Switch to dark mode", ja: "ダークモードに切り替え" }
+};
 const syncTheme = () => {
   const dark = isDark();
   if (root.dataset.theme) {
     metas.forEach(m => m.content = dark ? "#161616" : "#ffffff");
   }
   if (!btn) return;
-  const en = root.lang === "en";
-  const label = dark
-    ? (en ? "Switch to light mode" : "라이트 모드로 전환")
-    : (en ? "Switch to dark mode" : "다크 모드로 전환");
+  const lang = root.lang in themeLabels.light ? root.lang : "ko";
+  const label = (dark ? themeLabels.light : themeLabels.dark)[lang];
   btn.setAttribute("aria-pressed", String(dark));
   btn.setAttribute("aria-label", label);
   btn.title = label;
@@ -619,6 +631,8 @@ const copyText = async text => {
   }
 };
 const copyStatus = document.getElementById("copy-status");
+const copiedLabels = { ko: "복사됨", en: "Copied", ja: "コピーしました" };
+const linkCopiedLabels = { ko: "링크 복사됨", en: "Link copied", ja: "リンクをコピーしました" };
 const showCopied = (el, text, msg) => {
   el.dataset.copied = msg;
   if (copyStatus) copyStatus.textContent = text + " " + msg;
@@ -631,7 +645,8 @@ const showCopied = (el, text, msg) => {
 document.querySelectorAll("[data-copy]").forEach(btn => {
   btn.addEventListener("click", async () => {
     if (!await copyText(btn.dataset.copy)) return;
-    const msg = document.documentElement.lang === "en" ? "Copied" : "복사됨";
+    const lang = document.documentElement.lang;
+    const msg = copiedLabels[lang] || copiedLabels.ko;
     showCopied(btn, btn.dataset.copy, msg);
   });
 });
@@ -652,8 +667,8 @@ document.querySelectorAll(".share-wrap").forEach(wrap => {
   });
   linkBtn.addEventListener("click", async () => {
     close();
-    const isEn = document.documentElement.lang === "en";
-    const url = isEn ? "https://wkarnak.github.io/#en" : "https://wkarnak.github.io/";
+    const lang = document.documentElement.lang;
+    const url = lang === "en" ? "https://wkarnak.github.io/#en" : lang === "ja" ? "https://wkarnak.github.io/#ja" : "https://wkarnak.github.io/";
     if (navigator.share) {
       try {
         await navigator.share({ title: document.title, url });
@@ -663,7 +678,7 @@ document.querySelectorAll(".share-wrap").forEach(wrap => {
       }
     }
     if (!await copyText(url)) return;
-    showCopied(trigger, url, isEn ? "Link copied" : "링크 복사됨");
+    showCopied(trigger, url, linkCopiedLabels[lang] || linkCopiedLabels.ko);
   });
   pdfBtn.addEventListener("click", async () => {
     close();
@@ -695,7 +710,9 @@ document.querySelectorAll('.play').forEach(a=>a.addEventListener('click',e=>{
   f.src='https://www.youtube-nocookie.com/embed/'+a.dataset.video+'?autoplay=1&rel=0';
   f.dataset.titleKo=a.dataset.videoTitleKo||((h?.dataset.ko||h?.textContent||'포트폴리오')+' 영상');
   f.dataset.titleEn=a.dataset.videoTitleEn||((h?.dataset.en||h?.textContent||'Portfolio')+' video');
-  f.title=document.documentElement.lang==='en'?f.dataset.titleEn:f.dataset.titleKo;
+  f.dataset.titleJa=a.dataset.videoTitleJa||((h?.dataset.ja||h?.textContent||'ポートフォリオ')+' 映像');
+  const lang=document.documentElement.lang;
+  f.title=lang==='en'?f.dataset.titleEn:lang==='ja'?f.dataset.titleJa:f.dataset.titleKo;
   f.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';f.allowFullscreen=true;
   f.referrerPolicy='strict-origin-when-cross-origin';
   f._restore=a;
